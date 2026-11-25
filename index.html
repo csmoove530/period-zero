@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Period Zero — light weather</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0e1624; overflow: hidden; }
+    canvas { display: block; width: 100%; height: 100%; }
+    .caption {
+      position: fixed; left: 1rem; bottom: 1rem;
+      font: 13px/1.4 "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+      color: rgba(240, 226, 200, 0.72);
+      letter-spacing: 0.04em;
+      pointer-events: none;
+      text-shadow: 0 1px 8px rgba(14, 22, 36, 0.6);
+    }
+    body.review .caption { display: none; }
+  </style>
+</head>
+<body>
+  <canvas id="field" aria-label="Period Zero, a living painting of light weather"></canvas>
+  <div class="caption">Period Zero — light weather, Menlo Park</div>
+  <script type="module">
+    import { boot } from './src/bootstrap.js';
+    const review = new URLSearchParams(location.search).has('review');
+    if (review) document.body.classList.add('review');
+    boot(document.getElementById('field'), { still: review });
+  </script>
+</body>
+</html>

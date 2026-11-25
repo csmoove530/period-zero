@@ -1,0 +1,14 @@
+{
+  "id": "light-weather-default",
+  "title": "Light Weather, default",
+  "background": "#1a2230",
+  "colors": [
+    "#0e1624",
+    "#24344c",
+    "#4d6380",
+    "#8aa0b3",
+    "#d7c4a3",
+    "#f0e2c8",
+    "#e8d6c0"
+  ]
+}

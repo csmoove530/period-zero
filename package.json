@@ -1,0 +1,21 @@
+{
+  "name": "period-zero",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Period Zero: a living painting of light weather, composed by a swarm of TAP-verified agents.",
+  "scripts": {
+    "start": "node checks/serve.mjs",
+    "check": "node checks/run-all.mjs",
+    "lint": "node checks/lint.mjs",
+    "test:headless": "node checks/run-headless.mjs",
+    "test:determinism": "node checks/determinism.mjs",
+    "test:budget": "node checks/frame-budget.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

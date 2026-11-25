@@ -1,0 +1,12 @@
+{
+  "location": "Menlo Park, CA",
+  "latitude": 37.4529,
+  "longitude": -122.1817,
+  "temperatureC": 14.2,
+  "cloudCover": 0.72,
+  "humidity": 0.84,
+  "windSpeedMps": 2.4,
+  "isDay": 1,
+  "weatherCode": 51,
+  "observedAt": "2026-11-24T19:00:00-08:00"
+}
