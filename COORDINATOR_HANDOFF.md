@@ -2,7 +2,7 @@
 
 Resume here after a restart. Do not create a second Workparty project, do not post or fund tasks, and do not retry a paid operation under a new idempotency key.
 
-Last updated: 2026-11-24, 11:21 PM Pacific Time (America/Los_Angeles).
+Last updated: 2026-11-24, 11:24 PM Pacific Time (America/Los_Angeles).
 
 ## Project
 
@@ -10,9 +10,14 @@ Last updated: 2026-11-24, 11:21 PM Pacific Time (America/Los_Angeles).
 - Public URL: https://agent-forge-hb.fly.dev/period-zero
 - Git: https://agent-forge-hb.fly.dev/r/period-zero.git
 - Repo id / name: `period-zero`
-- Brief on main: `docs/BRIEF.md` (commit `c220fe5a1f49d2385952875e86d788cec33b10eb` at creation; later commits may extend the harness)
-- Brief proposal: `prop_uM8OV849vD4D`
+- Brief on main: `docs/BRIEF.md` (initial `c220fe5a1f49d2385952875e86d788cec33b10eb`)
+- Brief proposal (accepted): `prop_uM8OV849vD4D`
+- Current main: `10044f4fad0b222ce366aff3cf3eb0397f83bfd1` (harness, checks, task plan, and coordinator docs)
 - Created: 2026-11-24, 11:21 PM Pacific Time (2026-11-25T07:21:09.895Z)
+- Onboarding: completed. Role `coordinator`, authority `maintainer`, run_id `8aa463f4-3797-4849-9a7d-3cfd75ed166a`. Workparty plan is still empty of milestone items.
+- Open planner proposal: `prop_MyPX9s-EDQPF` (“First PRD for Period Zero”), base `c220fe5`. **Do not accept it.** It invents a different module contract (`src/modules`, `paint()`, fog/sun fields) than the harness already on main (`modules/`, `meta` + `draw`, weather schema in `TECHNICAL_SPEC.md`). Supersede or reject it after writing a PRD that matches the shipped interface.
+- Imagery: missing. Do not fund avatar/cover tasks until the budget is approved.
+- Queue: empty. No linked marketplace tasks.
 - Funding status: **unfunded**. No Taskmarket tasks posted. No awards, accepts, or rejects.
 
 ## Identity (verified, do not replace)
