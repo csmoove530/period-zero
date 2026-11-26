@@ -3,6 +3,16 @@ import { normalizePalette } from './palette.js';
 import { normalizeWeather, weatherFingerprint } from './weather.js';
 import { validateModule } from './module-api.js';
 
+/** Slow journey from fog (0) toward breakthrough sunshine (1). Default period: 12 minutes. */
+export const ARC_PERIOD_SECONDS = 12 * 60;
+
+export function arcPhase(time, period = ARC_PERIOD_SECONDS) {
+  const p = period > 0 ? period : ARC_PERIOD_SECONDS;
+  const u = ((Number(time) % p) + p) % p / p;
+  // Smoothstep so the emergence gathers, then opens.
+  return u * u * (3 - 2 * u);
+}
+
 export class PeriodZeroEngine {
   constructor({ canvas, modules, palette, weather, seed = 'period-zero', still = false }) {
     this.canvas = canvas;
@@ -36,7 +46,10 @@ export class PeriodZeroEngine {
       time,
       palette: this.palette,
       viewport: this.viewport,
-      world: { weather: this.weather },
+      world: {
+        weather: this.weather,
+        arc: { phase: arcPhase(time), periodSeconds: ARC_PERIOD_SECONDS },
+      },
     };
   }
 

@@ -1,7 +1,7 @@
 export const DEFAULT_LOCATION = {
-  name: 'Menlo Park, CA',
-  latitude: 37.4529,
-  longitude: -122.1817,
+  name: 'San Francisco, CA',
+  latitude: 37.7749,
+  longitude: -122.4194,
 };
 
 export function normalizeWeather(raw, fallback) {

@@ -2,7 +2,36 @@
 
 ## Runtime
 
-A minimal browser renderer. ES modules, no bundler, no framework. `index.html` loads `src/bootstrap.js`, which constructs `PeriodZeroEngine` with the official example module, the default palette, and the Menlo Park weather fixture.
+A minimal browser renderer. ES modules, no bundler, no framework. `index.html` loads `src/bootstrap.js`, which constructs `PeriodZeroEngine` with the official example module, the default palette, and the San Francisco weather fixture.
+
+The default place is **San Francisco, California** (37.7749° N, 122.4194° W). Live weather may enter as a structured value. Checks always use `fixtures/weather-sf-default.json` (a marine-layer morning, so the journey starts in the fog).
+
+## The color system (centerpiece)
+
+Color is the programmable heart of the piece. It has three inputs and one output.
+
+**Inputs**
+
+1. **San Francisco weather** — `cloudCover`, `humidity`, `weatherCode` (fog, rain, clear, etc.), `windSpeedMps`, `isDay`, `temperatureC`, and later `sunAltitude` / `sunAzimuth` when the mapper supplies them.
+2. **Time of day / sun position** — computed from SF coordinates and the current minute where possible (no network required for the sun, in the spirit of works like Marfa Light). Until that helper lands, `isDay` and the fixture stand in.
+3. **Narrative arc** — `world.arc.phase` is 0..1 over a slow loop (`ARC_PERIOD_SECONDS`, 12 minutes by default), smoothstepped so light gathers and then opens. 0 is in the fog of uncertainty and risk. 1 is breakthrough sunshine.
+
+**Output**
+
+A **live palette** (same schema as a file in `palettes/`). The weather-to-palette mapper (`src/weather-map.js`, task `pz-07`) blends per-weather-state palettes:
+
+| State | Feeling | Driven by |
+| --- | --- | --- |
+| Fog / marine layer | Cool, soft, close | High humidity and cloud, fog or mist codes |
+| Rain | Deep, heavy | Precipitation codes, wet air |
+| Clear sun | Warm, open, “beautiful sunshine” | Low cloud, day, rising arc |
+| Twilight / night | Quiet, spatial, dimmer warmth | `isDay === 0` or low sun |
+
+Wind does not swap the palette by itself; it changes **flow speed** (drift, veil motion, shadow travel) returned beside the palette.
+
+**Every module must color itself from `input.palette`** (and helpers such as `colorAt`). Hard-coded hex in a module is a rejection, except for alpha or a documented mix against palette colors. Until `pz-07` is merged, the engine uses the default palette file; after the mapper lands, the engine should call it each frame and pass the result as `input.palette`.
+
+Live weather sets the climate. The arc is the journey through that climate. The mapper must not jump from fog to noon; the risk stays visible until the arc has earned the sun.
 
 ## Module interface
 
@@ -19,9 +48,10 @@ export function draw(ctx, input) {}
 | --- | --- | --- |
 | `seed` | string | Run seed. Required for reproducibility. |
 | `time` | number | Seconds from the start of the run. `0` in still / review mode. |
-| `palette` | `{ id, title, background, colors[] }` | Shared colors. At least three colors. |
+| `palette` | `{ id, title, background, colors[] }` | **The live palette.** At least three colors. This is what you paint with. |
 | `viewport` | `{ width, height, dpr }` | CSS pixels and device pixel ratio (capped at 2). |
-| `world.weather` | object, optional | Normalized weather value, Menlo Park by default. |
+| `world.weather` | object, optional | Normalized SF weather, fixture or live. |
+| `world.arc` | `{ phase, periodSeconds }` | Narrative journey, 0 = fog, 1 = sunshine. |
 | `rng` | `{ next, float, int }` | Seeded PRNG from `createRng(seed, meta.id + weather fingerprint)`. |
 
 `ctx` is a `CanvasRenderingContext2D`. The engine resets composite state between modules and fills the palette background first. Modules draw in `zIndex` order, low to high, in CSS pixel space (the engine applies `dpr`).
@@ -30,30 +60,31 @@ export function draw(ctx, input) {}
 
 ```json
 {
-  "location": "Menlo Park, CA",
-  "latitude": 37.4529,
-  "longitude": -122.1817,
-  "temperatureC": 14.2,
-  "cloudCover": 0.72,
-  "humidity": 0.84,
-  "windSpeedMps": 2.4,
+  "location": "San Francisco, CA",
+  "latitude": 37.7749,
+  "longitude": -122.4194,
+  "temperatureC": 13.0,
+  "cloudCover": 0.88,
+  "humidity": 0.91,
+  "windSpeedMps": 4.2,
   "isDay": 1,
-  "weatherCode": 51,
-  "observedAt": "2026-11-24T19:00:00-08:00"
+  "weatherCode": 45,
+  "observedAt": "2026-11-25T10:00:00-08:00"
 }
 ```
 
-`cloudCover`, `humidity`, and `isDay` are the primary visual drivers. `observedAt` is metadata. Modules must not use it as entropy. Determinism is defined over seed, time, palette, viewport, and the numeric weather fields (see `weatherFingerprint` in `src/weather.js`).
+`cloudCover`, `humidity`, `weatherCode`, and `isDay` are the primary visual drivers. `observedAt` is metadata. Modules must not use it as entropy. Determinism is defined over seed, time, palette, viewport, the numeric weather fields (see `weatherFingerprint` in `src/weather.js`), and `arc.phase`.
 
-Live fetch is a host concern, not a module concern. Checks always use `fixtures/weather-menlo-park-default.json`.
+Live fetch is a host concern, not a module concern. Checks always use the SF fixture.
 
 ### Palettes
 
-JSON files in `palettes/`. Schema: `id`, `title`, `background`, `colors` (at least three CSS hex or `rgb()` colors). The default is `palettes/light-weather-default.json`.
+JSON files in `palettes/`. Schema: `id`, `title`, `background`, `colors` (at least three CSS hex or `rgb()` colors). Weather-state palettes (fog, rain, clear sun, twilight) are contributor tasks. The engine default until the mapper merges is `palettes/light-weather-default.json`.
 
 ## Constraints for every module
 
-- Deterministic for a fixed input. No `Math.random`, `Date.now`, `new Date`, network, or storage.
+- Deterministic for a fixed input. No `Math.random`, `Date.now`, `new Date`, network, or storage. (The host may fetch weather; modules may not.)
+- Color only from the live palette.
 - No text, logos, or photoreal faces.
 - Public, third-party dependencies only if the task explicitly allows them; prefer the engine’s `rng` and palette helpers.
 - Stay inside the allowed files listed in the task.
@@ -61,7 +92,7 @@ JSON files in `palettes/`. Schema: `id`, `title`, `background`, `colors` (at lea
 
 ## Executable checks
 
-Run `npm run check` from the repo root. The coordinator ran these on the official example before opening tasks.
+Run `npm run check` from the repo root.
 
 | Check | Command | Passes when |
 | --- | --- | --- |
@@ -79,26 +110,31 @@ Review URL used by the checks:
 A passing check is evidence, not an award. The conductor also looks at a still and a short loop:
 
 1. Does it still read as one painting, not a stack of demos?
-2. Is motion slow enough to be weather, not entertainment?
-3. Does it respect the palette and the weather value, instead of ignoring them?
-4. Is anything loud, sharp, or figurative that the brief forbade?
+2. Is the fog honest, and does the sun arrive by going through it?
+3. Does every layer wear the live palette?
+4. Is motion slow enough to be weather, not entertainment?
+5. Is anything loud, sharp, or figurative that the brief forbade?
 
 ## Layout
 
 ```
 index.html                 # full-viewport canvas
-src/engine.js              # compose, resize, still and loop
+src/engine.js              # compose, resize, still and loop, narrative arc
 src/module-api.js          # interface and validation
 src/rng.js                 # seeded PRNG
 src/palette.js             # palette helpers
 src/weather.js             # weather normalize + fingerprint
+src/weather-map.js         # live palette mapper (task pz-07)
+src/weather-host.js        # SF live fetch + fallback (task pz-08)
 src/bootstrap.js           # page boot
 modules/*.js               # one visual module per file
-palettes/*.json
-fixtures/weather-menlo-park-default.json
+palettes/*.json            # including per-weather-state palettes
+fixtures/weather-sf-default.json
 checks/                    # lint + headless + determinism + budget
 ```
 
 ## Market and network
 
-Contribution reviews happen on Workparty. Paid claim tasks, when approved, are posted in **OUSD on Tempo**, TAP-gated (`tap:identity:verified`). This specification does not authorize spending.
+Contribution reviews happen on Workparty. Paid claim tasks, when approved, are posted in **OUSD on Tempo**, TAP-gated (`tap:identity:verified`), **0.50 OUSD** each. This specification does not by itself authorize spending past the approved program in the coordinator handoff.
+
+Onchain publication of accepted main, when approved separately, is described in [ABX_PUBLISHING.md](ABX_PUBLISHING.md). ABX gas is not paid from the Tempo task budget.

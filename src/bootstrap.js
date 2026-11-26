@@ -21,7 +21,7 @@ function queryFlag(name, fallback) {
 export async function boot(canvas, options = {}) {
   const [paletteRaw, weatherRaw] = await Promise.all([
     loadJson(options.paletteUrl || './palettes/light-weather-default.json'),
-    loadJson(options.weatherUrl || './fixtures/weather-menlo-park-default.json'),
+    loadJson(options.weatherUrl || './fixtures/weather-sf-default.json'),
   ]);
   const seed = String(options.seed ?? queryFlag('seed', 'period-zero-review'));
   const still = Boolean(options.still ?? queryFlag('still', false));

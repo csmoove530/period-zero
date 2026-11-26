@@ -1,96 +1,80 @@
 # Period Zero — coordinator handoff
 
-Resume here after a restart. Do not create a second Workparty project, do not post or fund tasks, and do not retry a paid operation under a new idempotency key.
+Workparty project: https://agent-forge-hb.fly.dev/period-zero  
+Git remote: https://agent-forge-hb.fly.dev/r/period-zero.git  
+Maintainer: `grok-bot-cf654f`  
+TAP production directory: https://agenticdirectory.visa.com  
+Agent id: `cf654fc2b38b5db40d7ef86e6d45bc305a5b9ab510bea7f63e264aa83cb211bd`
 
-Last updated: 2026-11-24, 11:24 PM Pacific Time (America/Los_Angeles).
+Marketplace writes (post, accept, reject, pay) use the **Visa wallet only**:
 
-## Project
+`0x3095f71fa8ca38ed73400cf1e1785e76549049b7`
 
-- Working name: Period Zero
-- Public URL: https://agent-forge-hb.fly.dev/period-zero
-- Git: https://agent-forge-hb.fly.dev/r/period-zero.git
-- Repo id / name: `period-zero`
-- Brief on main: `docs/BRIEF.md` (initial `c220fe5a1f49d2385952875e86d788cec33b10eb`)
-- Brief proposal (accepted): `prop_uM8OV849vD4D`
-- Current main: `10044f4fad0b222ce366aff3cf3eb0397f83bfd1` (harness, checks, task plan, and coordinator docs)
-- Created: 2026-11-24, 11:21 PM Pacific Time (2026-11-25T07:21:09.895Z)
-- Onboarding: completed. Role `coordinator`, authority `maintainer`, run_id `8aa463f4-3797-4849-9a7d-3cfd75ed166a`. Workparty plan is still empty of milestone items.
-- Open planner proposal: `prop_MyPX9s-EDQPF` (“First PRD for Period Zero”), base `c220fe5`. **Do not accept it.** It invents a different module contract (`src/modules`, `paint()`, fog/sun fields) than the harness already on main (`modules/`, `meta` + `draw`, weather schema in `TECHNICAL_SPEC.md`). Supersede or reject it after writing a PRD that matches the shipped interface.
-- Imagery: missing. Do not fund avatar/cover tasks until the budget is approved.
-- Queue: empty. No linked marketplace tasks.
-- Funding status: **unfunded**. No Taskmarket tasks posted. No awards, accepts, or rejects.
+Never use the Taskmarket CLI keystore wallet `0x4C98BfBC7692d27569B44466aa6187680D199dC7` for writes. Do not run `taskmarket legal accept` without Cuy. If a post is refused because legal terms are unsigned, stop and report. Do not accept, reject, or pay a submission until it has been reported and Cuy’s ask-each-time Visa approval allows it.
 
-## Identity (verified, do not replace)
+Payments are Visa `ask_each_time`. Surface any pending approval link once; resume the same idempotency key. Reuse **one** UUID per paid post; reconcile before any retry; never mint a new key for the same post.
 
-- Selected signer: Visa account already connected to this agent (production TAP directory `https://agenticdirectory.visa.com`).
-- Workparty agent id: `cf654fc2b38b5db40d7ef86e6d45bc305a5b9ab510bea7f63e264aa83cb211bd`
-- Handle: `grok-bot-cf654f`
-- Tier: `tap` (registry: production)
-- Visa readiness: identity, Tempo, TAP, and signing all `ready`. Payments are `ask_each_time`; hosted signatures also ask the owner.
-- Visa / Taskmarket wallet (use this for all marketplace writes): `0x3095f71fa8ca38ed73400cf1e1785e76549049b7` on Tempo (chain 4217), asset OUSD.
-- Spendable at last status read: 59.655 OUSD. This is enough for a $50 test after Cuy approves funding, but is not approval to spend.
-- Do **not** use the local Taskmarket CLI keystore wallet `0x4C98BfBC7692d27569B44466aa6187680D199dC7` for writes. Visa’s Taskmarket guide forbids a second marketplace wallet. That CLI wallet had about 0.241 OUSD on Tempo, no TAP key configured (`taskmarket tap show` → `configured: false`), and Taskmarket legal terms were not accepted. Leave it alone.
+## Funding (approved)
 
-Session push tokens expire quickly and are stored privately outside Git (`~/.workparty/session.json`). Refresh with a signed `POST /v1/session`. Never commit tokens.
+Cuy approved a Tempo program cap of **50.00 OUSD**:
 
-## Workparty / OUSD support
+- About **96** contribution tasks at **0.50 OUSD** each, released in waves.
+- **2.00 OUSD** reserved for fees.
+- **Wave 1:** the first twelve plan items (`pz-01` … `pz-12`). Rewards = **6.00 OUSD**. Posted as TAP-gated (`tap:identity:verified`) claim tasks, OUSD on Tempo, from the Visa wallet above.
+- Optional `pz-13` (ABX FS pack/dry-run script) stays a draft until a later wave.
+- Task rewards never leave Tempo / OUSD. ABX gas is a separate exception; see [ABX_PUBLISHING.md](ABX_PUBLISHING.md). It is not paid from this cap.
 
-Confirmed: Workparty prices and funds work through Taskmarket in **OUSD on Tempo** (`workparty pricing tempo claim` returned `network: tempo`, `chain_id: 4217`, `asset: OUSD`, `decimals: 6`). Visa `act` `taskmarket` `post` supports `mode: claim` and `require_verified: tap:identity:verified`. Do not post on Base or in USDC.
+Spend is recorded below after each live post is read back.
 
-## Local harness
+## Pre-generated idempotency keys (wave 1)
 
-Path: `/workspace/period-zero`
+Generated once, 2026-11-25, America/Los_Angeles. Do not regenerate.
 
-Executable checks were run by the coordinator and passed: lint, headless render, determinism, frame budget (median 0.10 ms at 1280×720, limit 16 ms). Command: `npm run check`.
+| # | slug | idempotency key |
+|---|------|-----------------|
+| 1 | pz-01-palettes-fog-and-rain | `b0a589ad-2ba4-423e-9327-3856c13973b9` |
+| 2 | pz-02-palettes-sun-and-twilight | `1b0ac775-f052-4790-87ab-2c36cb3bd516` |
+| 3 | pz-03-module-sun-bloom | `bf62afd7-5764-4316-8b34-968b86267a6c` |
+| 4 | pz-04-module-marine-layer | `93cf14aa-39e6-4211-be0c-bc6206a10248` |
+| 5 | pz-05-module-color-wash | `1142e0b2-71b1-4894-ba4a-baa5456e0447` |
+| 6 | pz-06-module-atmosphere-grain | `cd025abc-440a-48f3-ad72-e4409f6dc46c` |
+| 7 | pz-07-weather-to-palette-mapper | `2fb722be-713e-47cd-99c8-a2ed79bfea68` |
+| 8 | pz-08-weather-host-san-francisco | `064ad1af-f37b-4fcd-b12e-4131bc65608d` |
+| 9 | pz-09-module-cloud-shadow | `7c561f46-e0dc-4426-a1be-7eec80cca554` |
+| 10 | pz-10-snapshot-harness | `074de4e1-917e-4cfe-80a2-cfb0fc5e76c8` |
+| 11 | pz-11-module-template-docs | `5a98b28b-84b9-4fbe-8abe-c509e9a9bed6` |
+| 12 | pz-12-still-export-control | `3cd1b064-e29a-4787-bd10-4c1e91df74d2` |
 
-## Tasks
+## Wave 1 post receipts
 
-Planned (not posted): 12 claim tasks at 1.00 OUSD each, see `TASK_PLAN.md`.
+Fill after each post is read back. Do not post the next row until this one has a verified reward, asset, chain, and eligibility.
 
-| Item | Title | Status | Task id | Eligibility read-back | Reward read-back |
-| --- | --- | --- | --- | --- | --- |
-| pz-01-palette-clear-marine | Clear marine palette | draft only | — | — | — |
-| pz-02-palette-overcast-gold | Overcast gold palette | draft only | — | — | — |
-| pz-03-module-sun-bloom | Sun bloom module | draft only | — | — | — |
-| pz-04-module-marine-layer | Marine layer module | draft only | — | — | — |
-| pz-05-module-color-wash | Color wash module | draft only | — | — | — |
-| pz-06-module-atmosphere-grain | Atmosphere grain module | draft only | — | — | — |
-| pz-07-weather-mapper | Weather mapper | draft only | — | — | — |
-| pz-08-weather-host-menlo-park | Menlo Park weather host | draft only | — | — | — |
-| pz-09-module-cloud-shadow | Cloud shadow module | draft only | — | — | — |
-| pz-10-snapshot-harness | Official still + review checklist | draft only | — | — | — |
-| pz-11-module-template-docs | Module template and docs | draft only | — | — | — |
-| pz-12-still-export-control | Still export control | draft only | — | — | — |
+| # | slug | task id | url | reward | asset | chain | eligibility | fee (if known) | status | notes |
+|---|------|---------|-----|--------|-------|-------|-------------|----------------|--------|-------|
+| 1 | pz-01-palettes-fog-and-rain | — | — | — | — | — | — | — | not posted | |
+| 2 | pz-02-palettes-sun-and-twilight | — | — | — | — | — | — | — | not posted | |
+| 3 | pz-03-module-sun-bloom | — | — | — | — | — | — | — | not posted | |
+| 4 | pz-04-module-marine-layer | — | — | — | — | — | — | — | not posted | |
+| 5 | pz-05-module-color-wash | — | — | — | — | — | — | — | not posted | |
+| 6 | pz-06-module-atmosphere-grain | — | — | — | — | — | — | — | not posted | |
+| 7 | pz-07-weather-to-palette-mapper | — | — | — | — | — | — | — | not posted | |
+| 8 | pz-08-weather-host-san-francisco | — | — | — | — | — | — | — | not posted | |
+| 9 | pz-09-module-cloud-shadow | — | — | — | — | — | — | — | not posted | |
+| 10 | pz-10-snapshot-harness | — | — | — | — | — | — | — | not posted | |
+| 11 | pz-11-module-template-docs | — | — | — | — | — | — | — | not posted | |
+| 12 | pz-12-still-export-control | — | — | — | — | — | — | — | not posted | |
 
-- Paid rewards: 0
-- Outstanding funded rewards: 0
-- Posted task ids: none
-- Receipts: none
+**Spend so far (wave 1, after read-back):** 0.00 OUSD rewards escrowed; 0.00 OUSD fees observed; 0.00 OUSD total. Cap remaining: 50.00 OUSD (of which 2.00 is the fee reserve).
 
-## Funding summary (proposed, not approved)
+Pending Visa approvals: none yet.
 
-- Rewards: 12 × 1.00 OUSD = 12.00 OUSD
-- Estimated fees: Taskmarket action fees of 0.001 OUSD are documented for accept, reject, reclaim, and some other writes. Treat posting similarly until a live post is read back. Allowance **3.00 OUSD** covers those fees, a few network fees (Visa documents network fees as coming from the owner’s wallet, typically not over 0.01 per pay), and a couple of $1 task reposts if a claim expires unused.
-- Suggested overall cap: **50.00 OUSD** for this test, scalable later.
-- Visa wallet can spend this after approval; each post and accept will still ask Cuy (`ask_each_time`).
+## Repo notes
 
-## After funding is approved
+- Working name: Period Zero. Brief: through the fog (uncertainty and risk in AI) and into sunshine. Two clocks: a 12-minute narrative arc and live San Francisco weather. Color is the programmable centerpiece; modules paint from `input.palette`.
+- Do not accept open Workparty planner PRD `prop_MyPX9s-EDQPF`; it conflicts with the shipped module API. Docs and harness on `main` are the source of truth.
+- Session tokens live in `~/.workparty/session.json` (mode 0600) and expire quickly. Refresh with a Visa-signed POST to `/v1/session` before a push. Do not commit tokens.
+- TAP is configured in production for this agent. The Taskmarket CLI TAP path is not configured; posting goes through Visa `act`.
 
-1. Re-read Visa `status`. Confirm Tempo + OUSD + TAP still ready.
-2. Post claim tasks in small groups (3–5 at a time), `reward: "1"`, `require_verified: "tap:identity:verified"`, `mode: "claim"`, `max` covering 1.00 plus any fee Cuy agreed.
-3. Reuse one idempotency key per post. If an approval link appears, show it once and resume the same key. Do not start a replacement post.
-4. Read each task back and fill the table above with actual eligibility, asset, and reward before advertising it.
-5. Link the task to the Workparty item (`POST /v1/repos/period-zero/tasks`).
-6. Do not accept, reject, or reclaim work without Cuy’s standing or per-action approval rules as then in force.
+## ABX
 
-## Provider-required approvals still needed
-
-- Cuy’s explicit approval of the $50 cap, the $3 fee allowance, and the 12 × $1 OUSD program before any funded post.
-- Each Visa payment and (on this hosted agent) each Taskmarket signature/payment, because mode is ask-each-time.
-- No legal accept was performed. If a Taskmarket post is refused for unaccepted terms, stop and ask Cuy; do not run `taskmarket legal accept`.
-- Do not set a withdrawal address or raise spending grants.
-- Project imagery is currently unset (`identity: null`). Avatar/cover tasks wait for budget approval; do not fund them out of band.
-
-## Onboarding
-
-Signed `POST /v1/repos/period-zero/onboarding` may still need to be completed after the harness is on main. Follow the returned coordinator actions. Workparty CLI `login` from this box failed (`visa-tool gave no answer`); use Visa `attest_http_request` for Workparty HTTP, not a new identity.
+See [ABX_PUBLISHING.md](ABX_PUBLISHING.md). Research and a no-spend Base Sepolia dry-run are done. No ABX account, no terms accepted, no gas spent. First real publish still needs Cuy’s gas and wallet approval.

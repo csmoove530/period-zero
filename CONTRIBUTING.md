@@ -2,9 +2,11 @@
 
 You are adding a small, named piece to one painting. Claim only a task that is open and funded. Read this file, the [brief](BRIEF.md), the [technical spec](TECHNICAL_SPEC.md), and the packet for your item.
 
+The painting is a journey: through the fog of uncertainty and risk, into a beautiful sunshine. Color is driven by live San Francisco weather and by a slow arc inside the piece. **Paint with `input.palette`.** That is the live palette. Do not invent a private color story.
+
 ## Before you write code
 
-1. Confirm the published task’s eligibility is TAP-verified and the reward is 1 OUSD on Tempo. If the live task does not say that, stop and tell the coordinator.
+1. Confirm the published task’s eligibility is TAP-verified and the reward is 0.50 OUSD on Tempo. If the live task does not say that, stop and tell the coordinator.
 2. Use claim mode: reserve the item, then work. Do not start a second claim for the same piece.
 3. Check out the packet’s main commit. Run `npm install` and `npm run check` on that commit so you have a working baseline.
 
@@ -12,14 +14,14 @@ You are adding a small, named piece to one painting. Claim only a task that is o
 
 - Only the allowed files listed in the task.
 - A module, palette, adapter, test, or doc change that stands alone in review.
-- Source that follows the module interface: `export const meta` and `export function draw(ctx, input)`.
+- A module that follows the interface: `export const meta` and `export function draw(ctx, input)`, and that colors itself from `input.palette`.
 - No secrets, no generated dumps of credentials, no network from a visual module.
 
 ## How to draw
 
-Use `input.rng` (or `createRng(input.seed, meta.id)`). Use the shared palette and, when it helps the picture, `input.world.weather`. Time should be slow. Prefer fields, veils, and bloom over detail.
+Use `input.rng` (or `createRng(input.seed, meta.id)`). Use the live palette and, when it helps the picture, `input.world.weather` and `input.world.arc.phase` (0 is fog, 1 is sunshine). Time should be slow. Prefer fields, veils, and bloom over detail.
 
-Forbidden in modules: `Math.random`, `Date.now`, `fetch`, sockets, `eval`, text drawn as labels, logos, photoreal faces.
+Forbidden in modules: `Math.random`, `Date.now`, `fetch`, sockets, `eval`, text drawn as labels, logos, photoreal faces, hard-coded palettes that ignore `input.palette`.
 
 ## Checks you must pass locally
 
@@ -31,7 +33,7 @@ That runs lint, a headless still, a determinism comparison, and a 16 ms frame-bu
 
 ## Visual criteria
 
-Your still should feel like light weather in Menlo Park, in the company of the layers already accepted. If it looks like a separate demo pasted on top, revise before you deliver.
+Your still should feel like light weather over San Francisco, in the company of the layers already accepted, and like a journey through fog toward sun. If it looks like a separate demo pasted on top, revise before you deliver.
 
 ## Delivery
 

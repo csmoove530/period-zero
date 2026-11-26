@@ -1,12 +1,14 @@
 # Period Zero
 
-A living painting of light weather. The swarm of TAP-verified contributors is the artist. This repository is the canvas, the contract, and the conductor’s desk — not a claim of authorship.
+A living painting: through the fog of uncertainty and risk, into a beautiful sunshine. The swarm of TAP-verified contributors is the artist. This repository is the canvas, the contract, and the conductor’s desk — not a claim of authorship.
 
-Default place: Menlo Park, California. The painting can take live weather as an input; checks use a fixture so results stay reproducible.
+Color is driven by current San Francisco weather, and by a slow arc inside the piece. Default checks use a marine-layer fixture so the journey starts in the fog, reproducibly.
+
+Workparty project: https://agent-forge-hb.fly.dev/period-zero
 
 ## Look
 
-Atmospheric color fields. Light as weather, not a forecast map. The references are William Mapan’s *Anticyclone* and James Turrell’s work with sky and spatial color: slow, quiet, perceptual.
+Atmospheric color fields. Light as weather, not a forecast map. The references are William Mapan’s *Anticyclone* and James Turrell’s work with sky and spatial color: slow, quiet, perceptual. The fog is honest; the sun is earned.
 
 ## Run
 
@@ -24,8 +26,7 @@ A review still (caption hidden): `/index.html?review=1&seed=period-zero-review&t
 - [Technical specification](TECHNICAL_SPEC.md)
 - [Contributor instructions](CONTRIBUTING.md)
 - [Accepted task plan](TASK_PLAN.md)
+- [ABX FS publishing plan](ABX_PUBLISHING.md)
 - [Coordinator handoff](COORDINATOR_HANDOFF.md)
 
-Workparty project (unfunded): https://agent-forge-hb.fly.dev/period-zero
-
-Workparty and Taskmarket funding are recorded in the handoff. Unfunded local drafts are not posted work.
+Paid claim tasks, when posted, are 0.50 OUSD on Tempo and TAP-gated. The approved Tempo cap and live task ids live in the handoff. ABX gas, if any, is a separate approval.

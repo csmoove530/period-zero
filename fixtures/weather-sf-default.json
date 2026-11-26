@@ -1,0 +1,12 @@
+{
+  "location": "San Francisco, CA",
+  "latitude": 37.7749,
+  "longitude": -122.4194,
+  "temperatureC": 13.0,
+  "cloudCover": 0.88,
+  "humidity": 0.91,
+  "windSpeedMps": 4.2,
+  "isDay": 1,
+  "weatherCode": 45,
+  "observedAt": "2026-11-25T10:00:00-08:00"
+}
