@@ -14,7 +14,7 @@ The painting is a journey: through the fog of uncertainty and risk, into a beaut
 
 - Only the allowed files listed in the task.
 - A module, palette, adapter, test, or doc change that stands alone in review.
-- A module that follows the interface: `export const meta` and `export function draw(ctx, input)`, and that colors itself from `input.palette`.
+- A module that follows the interface: `export const meta` and `export function draw(ctx, input)`, and that colors itself from `input.palette` and `input.light`. Add one line to `modules/manifest.json` naming your slot from `src/slots.js` (the contract v2 summary is in TECHNICAL_SPEC.md).
 - No secrets, no generated dumps of credentials, no network from a visual module.
 
 ## How to draw

@@ -138,3 +138,23 @@ checks/                    # lint + headless + determinism + budget
 Contribution reviews happen on Workparty. Paid claim tasks, when approved, are posted in **OUSD on Tempo**, TAP-gated (`tap:identity:verified`), **0.50 OUSD** each. This specification does not by itself authorize spending past the approved program in the coordinator handoff.
 
 Onchain publication of accepted main, when approved separately, is described in [ABX_PUBLISHING.md](ABX_PUBLISHING.md). ABX gas is not paid from the Tempo task budget.
+
+## Contract v2 (Nov 28, 2026)
+
+v2 is additive: a v1 module (`export const meta`, `export function draw(ctx, input)`) still runs unchanged. The full contract and the sentiment-to-weather table live in [V1_LAYER_TASKS.md](V1_LAYER_TASKS.md) section 3. What the stub in this repo provides:
+
+| piece | file | notes |
+|-------|------|-------|
+| z-slot map | `src/slots.js` | one slot per layer, back to front; z comes from the slot, not from `meta.zIndex` |
+| manifest composer | `modules/manifest.json`, `src/composer.js` | add one file and one manifest line per layer; entries that share a slot are variants, one shown per held round |
+| clock | `src/clock.js` | SF civil time to `world.clock` (sun geometry, daylight, golden, blue, twilight, night weights) |
+| sentiment to weather | `src/sentiment.js` | held record (`data/sentiment/index.json`) to `world.sky`; missing file falls back to haze, clarity 0.4 |
+| light mapper | `src/light.js` | `input.palette` is now a live blend of the weather palettes; `input.light` has named colors |
+| scene anchors | `src/scene.js` | shared deterministic city geometry, `input.scene`; `?scene=1` draws it |
+| host adapter | `src/host.js` | the only place that reads the wall clock or the network |
+
+`input` gains `light`, `scene`, `answers`, `cache(key, w, h, fn)`, `world.clock`, `world.sky`. `world.weather` is derived from the sky for v1 modules, and `world.arc.phase` is `clamp(0.5 + 0.5 * optimism)`.
+
+Preview controls: `?hour= &minute= &speed= &sky=clear|haze|clouds|storm &optimism= &turbulence= &clarity= &solo=<id> &hide=a,b &palette=<id> &scene=1 &review=1 &still=1 &seed= &time=`.
+
+A layer that throws is skipped and logged, never a white screen. `node checks/preview.mjs <out-dir> "name=query" ...` renders stills in headless Chrome with the network blocked (the full harness is task P0-06).

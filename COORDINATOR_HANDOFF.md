@@ -78,3 +78,11 @@ Pending Visa approvals: none yet.
 ## ABX
 
 See [ABX_PUBLISHING.md](ABX_PUBLISHING.md). Research and a no-spend Base Sepolia dry-run are done. No ABX account, no terms accepted, no gas spent. First real publish still needs Cuy’s gas and wallet approval.
+
+## Wave 0 stub on main (Nov 28, 2026)
+
+The contract v2 stub (clock, sentiment-to-weather, light mapper, scene anchors, manifest composer) is on `main`, along with the accepted palettes and modules from pz-01, pz-02, pz-04, pz-05 and pz-06. Art direction is in [BRIEF.md](BRIEF.md): real composition, abstracted luminous rendering. The v1 plan is in [V1_LAYER_TASKS.md](V1_LAYER_TASKS.md). Wave 0 post-ready drafts are in `tasks/wave0/` (nothing posted from them yet).
+
+The live AP-5 skyline bounty still says "photoreal" and "not an abstract color field". It is not edited. Judge AP-5 entries against the BRIEF.md beauty bar: a recognizable Twin Peaks view, the Tower findable, restrained light, composable layers. Do not reject an entry for being stylized if it is a recognizable, beautiful city; do not reward photographic texture or cartoon detail.
+
+Operational receipts, Visa approval links and idempotency keys after the original wave 1 posts are kept in the private coordinator store, not in this file.
