@@ -16,6 +16,7 @@ epics:
           - checks/scene.test.mjs
           - docs/SCENE.md
         tags: [through-the-fog, phase0, scene, skyline]
+        check: .plan/checks/p0-05.test.mjs
         acceptance: >-
           One winner. The ?scene=1 overlay reads as the Twin Peaks view, with anchors near
           Anchor Spec v0, at least 90 buildings and four depth ranks. Deterministic, fast
@@ -36,6 +37,7 @@ epics:
           - fixtures/weather-sf-haze.json
           - fixtures/weather-sf-storm.json
         tags: [through-the-fog, skyline, bounty, generative-art]
+        check: .plan/checks/ap-5.test.mjs
         acceptance: >-
           One winner. Module at modules/twin-peaks-skyline.js, with npm run check green and
           stills for clear, haze and storm. Real Twin Peaks composition, luminous abstracted

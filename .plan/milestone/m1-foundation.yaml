@@ -19,6 +19,7 @@ epics:
           - checks/engine.test.mjs
           - docs/CONTRACT_V2.md
         tags: [through-the-fog, phase0, engine]
+        check: .plan/checks/p0-01.test.mjs
         acceptance: >-
           One winner. npm run check passes (lint, headless, determinism, frame budget).
           node checks/engine.test.mjs covers the published engine cases. No new dependencies.
@@ -36,6 +37,7 @@ epics:
           - fixtures/sentiment-*.json
           - checks/sentiment.test.mjs
         tags: [through-the-fog, phase0, sentiment, weather]
+        check: .plan/checks/p0-03.test.mjs
         acceptance: >-
           One winner. Scoring and mapping follow SURVEY_TASK_TEMPLATE_v3.md, with tests for
           sky-state rules, monotonic visibility, cross-fade, malformed-input fallback and a
