@@ -1,0 +1,43 @@
+title: Foundation and mechanics
+goal: Page shell, host adapter with fixtures, sentiment scoring, SF time phases, light mapper, slot map and manifest, preview parameters and npm run check. Renders a lit, empty sky for any time and sky state. Unfunded documentation of already-live Taskmarket tasks so they can be linked; this proposal does not fund or post rewards.
+epics:
+  - id: wave0-mechanics
+    title: Live Wave 0 mechanics
+    items:
+      - id: p0-01
+        title: "P0-01 Layer contract v2: engine, composer and layer cache"
+        kind: build
+        mode: bounty
+        require_verified: "tap:identity:verified"
+        blocked_by: []
+        touches:
+          - src/engine.js
+          - src/composer.js
+          - src/module-api.js
+          - src/slots.js
+          - checks/lint.mjs
+          - checks/engine.test.mjs
+          - docs/CONTRACT_V2.md
+        tags: [through-the-fog, phase0, engine]
+        acceptance: >-
+          One winner. npm run check passes (lint, headless, determinism, frame budget).
+          node checks/engine.test.mjs covers the published engine cases. No new dependencies.
+          No fetch, Date or Math.random in drawing paths. docs/CONTRACT_V2.md documents every
+          input field. Allowed files only, as in the live Taskmarket task P0-01.
+      - id: p0-03
+        title: "P0-03 Sentiment in, weather out: the sky state machine"
+        kind: build
+        mode: bounty
+        require_verified: "tap:identity:verified"
+        blocked_by: []
+        touches:
+          - src/sentiment.js
+          - schemas/held-record.schema.json
+          - fixtures/sentiment-*.json
+          - checks/sentiment.test.mjs
+        tags: [through-the-fog, phase0, sentiment, weather]
+        acceptance: >-
+          One winner. Scoring and mapping follow SURVEY_TASK_TEMPLATE_v3.md, with tests for
+          sky-state rules, monotonic visibility, cross-fade, malformed-input fallback and a
+          documented output shape. Pure function: no I/O, no Date.now, no randomness.
+          npm run check stays green. Allowed files only, as in the live Taskmarket task P0-03.

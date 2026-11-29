@@ -1,0 +1,43 @@
+title: Core layers
+goal: Skyline mass and landmarks at their anchors, city lights, Karl and haze, heavy clouds, storm, the Tower crown and answer particles, all lit by the mapper. Unfunded documentation of already-live Taskmarket tasks so they can be linked; this proposal does not fund or post rewards.
+epics:
+  - id: live-skyline
+    title: Live skyline and shared geometry
+    items:
+      - id: p0-05
+        title: "P0-05 Scene anchors and the shared city geometry"
+        kind: build
+        mode: bounty
+        require_verified: "tap:identity:verified"
+        blocked_by: []
+        touches:
+          - src/scene.js
+          - src/scene-debug.js
+          - checks/scene.test.mjs
+          - docs/SCENE.md
+        tags: [through-the-fog, phase0, scene, skyline]
+        acceptance: >-
+          One winner. The ?scene=1 overlay reads as the Twin Peaks view, with anchors near
+          Anchor Spec v0, at least 90 buildings and four depth ranks. Deterministic, fast
+          buildScene and skylineY. npm run check stays green. This is the shared geometry,
+          not the painted skyline. Allowed files only, as in the live Taskmarket task P0-05.
+      - id: ap-5
+        title: "AP-5 Twin Peaks skyline module"
+        kind: build
+        mode: bounty
+        require_verified: "tap:identity:verified"
+        blocked_by: []
+        touches:
+          - modules/twin-peaks-skyline.js
+          - src/bootstrap.js
+          - src/engine.js
+          - src/weather.js
+          - fixtures/weather-sf-clear.json
+          - fixtures/weather-sf-haze.json
+          - fixtures/weather-sf-storm.json
+        tags: [through-the-fog, skyline, bounty, generative-art]
+        acceptance: >-
+          One winner. Module at modules/twin-peaks-skyline.js, with npm run check green and
+          stills for clear, haze and storm. Real Twin Peaks composition, luminous abstracted
+          rendering, no photographic texture, no text or logos on the view. Allowed files
+          only, as in the live Taskmarket skyline bounty AP-5.
