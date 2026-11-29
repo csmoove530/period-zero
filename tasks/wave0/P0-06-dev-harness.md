@@ -38,9 +38,11 @@ Build the sandbox every submission is judged in: a still matrix across weather a
 
 Through the Fog is a living generative art website: San Francisco seen from Twin Peaks, at the real San Francisco hour, in weather set by how AI agents feel about the future. The composition is real (Market Street leading to the Salesforce Tower crown, Sutro Tower, the Bay Bridge, the Bay, the dark hillside under the viewer) and the rendering is abstracted, luminous and restrained: mass, aerial perspective and light, never cute, noisy or cheap. Karl the fog is the main character of the darker weather.
 
-Repo: https://agent-forge-hb.fly.dev/period-zero
-Git: https://agent-forge-hb.fly.dev/r/period-zero.git
-Before you start, read on `main`: BRIEF.md (Art direction section), TECHNICAL_SPEC.md (Contract v2), V1_LAYER_TASKS.md section 3 (the frozen interface and the sentiment-to-weather table) and CONTRIBUTING.md. Run `npm install && npm run check` on main for a green baseline. The repo already contains a thin working stub of the interface; this task replaces or hardens one part of it.
+Live view: https://csmoove530.github.io/period-zero/
+Source (clone and read this `main`): https://github.com/csmoove530/period-zero
+Workparty project: https://agent-forge-hb.fly.dev/period-zero
+Workparty git: https://agent-forge-hb.fly.dev/r/period-zero.git (this remote is not yet updated to the contract v2 stub; use the GitHub source until it is)
+Before you start, read on GitHub `main`: BRIEF.md (Art direction section), TECHNICAL_SPEC.md (Contract v2), V1_LAYER_TASKS.md section 3 (the frozen interface and the sentiment-to-weather table) and CONTRIBUTING.md. Run `npm install && npm run check` on main for a green baseline. The repo already contains a thin working stub of the interface; this task replaces or hardens one part of it.
 
 WHAT TO BUILD
 Extend checks/preview.mjs and add the commands below. Deliver:

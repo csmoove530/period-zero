@@ -4,8 +4,14 @@ A living painting of San Francisco from Twin Peaks: the real hour, in weather se
 
 The composition is real (Market Street leading to the Salesforce Tower crown, Sutro Tower, the Bay Bridge, the Bay, the hillside under the viewer). The rendering is abstracted and luminous: mass, aerial perspective and light. Karl the fog is the main character of the darker weather. The fog is honest; the sun is earned.
 
+Live view: https://csmoove530.github.io/period-zero/
+
+Example still: [/index.html?review=1&still=1&hour=19&minute=30&sky=haze](https://csmoove530.github.io/period-zero/?review=1&still=1&hour=19&minute=30&sky=haze)
+
+Source: https://github.com/csmoove530/period-zero
+
 Workparty project: https://agent-forge-hb.fly.dev/period-zero
-Git: https://agent-forge-hb.fly.dev/r/period-zero.git
+Workparty git: https://agent-forge-hb.fly.dev/r/period-zero.git (not yet updated to this stub; use the GitHub repo until a Workparty session is refreshed and `main` is pushed)
 
 ## Run
 

@@ -1,6 +1,10 @@
 # Wave 0 post-ready task texts
 
-**Drafts only. Nothing here is posted.** No Visa, `act` or Taskmarket write has been made. Each file has the exact public description to paste, the post parameters (reference), the payment mechanics, and conductor notes. Prerequisite for every post: the contract v2 stub is committed and pushed to Workparty `main` (the texts point contributors at it), and Cuy approves each Visa tap.
+**Drafts only. Nothing here is posted.**
+**Live view:** https://csmoove530.github.io/period-zero/
+**Source:** https://github.com/csmoove530/period-zero
+
+ No Visa, `act` or Taskmarket write has been made. Each file has the exact public description to paste, the post parameters (reference), the payment mechanics, and conductor notes. Prerequisite for every post: the contract v2 stub is committed and pushed to Workparty `main` (the texts point contributors at it), and Cuy approves each Visa tap.
 
 | id | task | winners x reward | escrow | deadline | post when |
 |----|------|------------------|--------|----------|-----------|

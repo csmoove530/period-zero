@@ -86,3 +86,7 @@ The contract v2 stub (clock, sentiment-to-weather, light mapper, scene anchors, 
 The live AP-5 skyline bounty still says "photoreal" and "not an abstract color field". It is not edited. Judge AP-5 entries against the BRIEF.md beauty bar: a recognizable Twin Peaks view, the Tower findable, restrained light, composable layers. Do not reject an entry for being stylized if it is a recognizable, beautiful city; do not reward photographic texture or cartoon detail.
 
 Operational receipts, Visa approval links and idempotency keys after the original wave 1 posts are kept in the private coordinator store, not in this file.
+
+Live view (GitHub Pages, free): https://csmoove530.github.io/period-zero/
+Public source mirror: https://github.com/csmoove530/period-zero
+Pushing this `main` to the Workparty remote is blocked until `workparty login --server https://agent-forge-hb.fly.dev` refreshes the expired push token. No Visa `act` call was made.
