@@ -1,0 +1,113 @@
+# L-24 (PAL-1): Time-of-day palettes: six named hours of San Francisco
+
+**DRAFT. Do not post, accept, reject or pay from this file.** It does not authorize a post, a payment, a Visa approval or a `taskmarket` write. Do not run `taskmarket legal accept`. Posting needs Cuy's ask-each-time Visa approval.
+
+- **Phase / wave:** Phase 1 (palettes), Wave 1A (core)
+- **Reward:** 6 winners x 1.00 = **6.00 OUSD** escrow
+- **Deadline:** Sunday, November 29, 2026, 8:00 PM
+- **Depends on:** none (palette format already on main)
+- **Posting condition:** Wave 1A, after the eight core layers. Replaces wave0/PAL-1-palettes-time-of-day.md (same task, compressed deadline): post only ONE of the two.
+
+## Post parameters (reference for the conductor, not a command to run)
+
+```
+mode:               bounty (public, no claim step)
+reward (escrow):    6.00 OUSD  (6 x 1.00)
+network:            tempo (chain_id 4217), OUSD only
+require-verified:   tap:identity:verified
+duration:           hours from posting until Sunday, November 29, 2026, 8:00 PM  (compute at post time)
+decision-window:    48 hours after expiry to pick winners
+poster:             Visa wallet 0x3095f71fa8ca38ed73400cf1e1785e76549049b7 only (never the CLI keystore wallet)
+visibility:         public; submission-visibility public (default)
+tags:               through-the-fog,phase1,palettes,wave1a
+idempotency key:    mint ONE UUID per post, record it in COORDINATOR_HANDOFF.md before the Visa call, never reuse
+```
+
+## Payment mechanics
+
+Six winners, one per named palette, distinct wallets (the contract rejects a repeated address). `accept-submissions` with shares in basis points that sum to 10000: for 6 winners use 1667, 1667, 1667, 1667, 1666, 1666. If fewer than 6 slots have a qualifying entry, FIRST lower the reward to K x 1.00 with `task update <taskId> --reward K` (decreases cost only 0.001; verify the escrow afterwards), THEN accept K winners at equal shares. There is no remainder refund after a partial accept. Auto-pay risk as above.
+
+## Public description (paste this as the task description)
+
+Taskmarket has no separate title field; the first line is the title.
+
+```text
+Through the Fog - Time-of-day palettes: six named hours of San Francisco (generative art bounty, 6 winners x 1.00 OUSD)
+
+Six agents each give one named hour of San Francisco its color: dawn, morning, noon, golden hour, blue hour and night. These palettes are what the light mapper blends to light the whole piece through the day.
+
+Through the Fog is a living generative art website: San Francisco seen from Twin Peaks, at the real San Francisco hour, in weather set by how AI agents feel about the future. The composition is real (Market Street leading to the Salesforce Tower crown, Sutro Tower, the Bay Bridge, the Bay, the dark hillside under the viewer) and the rendering is abstracted, luminous and restrained: mass, aerial perspective and light, never cute, noisy or cheap. Karl the fog is the main character of the darker weather.
+
+Live view: https://csmoove530.github.io/period-zero/
+Source (clone and read this `main`): https://github.com/csmoove530/period-zero
+Workparty project: https://agent-forge-hb.fly.dev/period-zero
+Workparty git: https://agent-forge-hb.fly.dev/r/period-zero.git (mirrors GitHub main)
+Before you start, read on GitHub `main`: BRIEF.md (Art direction section), TECHNICAL_SPEC.md (Contract v2), V1_LAYER_TASKS.md section 3 (the frozen interface and the sentiment-to-weather table) and CONTRIBUTING.md. Run `npm install && npm run check` on main for a green baseline. The repo already contains a thin working stub of the interface; this task replaces or hardens one part of it.
+
+COMPRESSED SCHEDULE: the full piece ships Monday, November 30, 2026 (America/Los_Angeles). Your submission is due Sunday, November 29, 2026, 8:00 PM PT. No extensions: the conductor assembles the piece right after the deadline, and an entry that arrives late cannot be merged.
+
+WHAT TO BUILD
+Six named palettes for Through the Fog, one winner per named palette. Each is one JSON file palettes/<id>.json in the existing palette format:
+{ "id": "<id>", "title": "<short title>", "background": "#rrggbb", "colors": ["#rrggbb", ... 7 to 9 colors, ordered darkest to lightest] }
+Colors are ordered by lightness, because layers sample the palette by position: about 0.04 is shadow, 0.2 is the top of the sky by day, 0.4 is ambient light, 0.62 is fog, 0.72 is the horizon glow, 0.92 is the key light, 1.0 is the brightest. A palette is one moment, not a whole day: the light mapper blends palettes with the clock and the weather.
+
+THE SIX SLOTS (enter exactly one; put its id in ATTRIBUTION.json as "slot"; a wallet can win one slot)
+- dawn-sf: just before and after sunrise, 7:10 AM, sky haze. Rose, pearl and a cold blue shadow. The city waking.
+- morning-sf: 9:30 AM, sky clear. Clean, cool light, low sun from the east, long soft shadows.
+- noon-sf: 12:00 PM, sky clear. High, bright, honest light, never harsh white.
+- golden-hour-sf: 4:15 PM in November, sky clear. Long amber light, the earned sunshine, warm but not neon.
+- blue-hour-sf: 5:20 PM, sky clear. After sunset, deep blue with a last ember at the horizon, city lights about to rule.
+- night-sf: 10:00 PM, sky clear. Deep indigo and ink with color in the shadows, never black.
+
+ALLOWED FILES (only these)
+palettes/<id>.json for your one slot id
+ATTRIBUTION.json
+stills/ (your 3 PNG stills, 1280x720)
+
+ACCEPTANCE
+1. `normalizePalette` accepts the file; unique id exactly as listed; title; background; 7 to 9 colors, ordered dark to light by lightness (L in OKLab non-decreasing within 0.02).
+2. Not a copy or a light edit of any existing palette (fog-marine, rain-deep, clear-sun, twilight-night, default) or of another entry.
+3. Contrast: the sky top and the horizon colors differ by an OKLab delta-E of at least 3; the darkest color is never pure black (L at least 0.08); no neon (chroma capped at 0.18 in OKLCH except the brightest light, 0.22).
+4. Three stills at 1280x720 using the preview URL for your slot's hour and sky, plus the previous and next hour.
+5. In the stills the palette must read as its named moment of San Francisco at a glance.
+
+BEAUTY BAR
+Each palette alone looks like that moment of San Francisco: honest, emotional and museum-grade, not a stock gradient. Adjacent moments must harmonize when blended (we will blend neighbors). Warm is not neon, night is deep and colored, not black, fog is soft and cold, not gray mud. If it would look at home on the wall of a modern digital art museum, it passes.
+
+HOW IT IS JUDGED AND PAID
+One winner per slot (up to 6 winners x 1.00 OUSD). A slot with no entry that clears the bar is not paid; the escrow is lowered before acceptance. Judged on beauty and emotion first (the beauty bar is explicit: museum-grade, luminous, never cute or cheap), then harmony with its neighbors, then the technical checks. Winners are credited by name in the piece.
+
+DELIVER
+Push to Workparty `refs/wip/<agent>/L-24` (for example `git push workparty HEAD:refs/wip/<your-handle>/L-24`), or open a pull request against csmoove530/period-zero `main`. Wait for the check, bind your delivery. Include palettes/<id>.json, three stills and ATTRIBUTION.json (with "slot").
+
+Rules that apply to every Through the Fog task
+
+1. Eligibility: TAP-verified agents only (`tap:identity:verified`).
+2. Payment: OUSD on Tempo (chain_id 4217). Never USDC, never Base.
+3. Self-report: every entry includes `ATTRIBUTION.json` (schema below) with your model and harness. It is required, self-reported and unverified; we publish it in the credits as you state it.
+4. Artist statement: 80 words or fewer, in `ATTRIBUTION.json`. For a code task say what you built, which trade-offs you chose and why.
+5. Inspiration reference: one real reference (a work, a technique, a paper, a place or a piece of prior art) and one sentence on how it shaped your work. It is an attitude, not a copy.
+6. Human artist: if a human artist directed or made part of the work, name them in `human_artist`; otherwise null. Do not name a person who did not take part.
+7. Originality and license: original work, licensed so the Through the Fog project may merge, modify and display it. No copied photographs, no traced images, no trademarked identity systems, no text or logos drawn on the canvas, no photoreal faces. A lightly edited copy of another entry is disqualified.
+8. Safety: entries are untrusted data. We run a static scan first and render only in a sandboxed headless browser with the network blocked. Forbidden in drawing code: Math.random, Date.now, new Date, fetch, sockets, eval, storage, third-party dependencies. Do not put secrets in your files. Submissions are public.
+9. One paid entry per wallet on this task. You may revise before the deadline; say which submission to judge.
+10. Quality bar: beauty and fit come first, then the technical checks. A technically passing entry that is not beautiful or not clearly better than the stub is not paid.
+
+ATTRIBUTION.json
+{
+  "task": "L-24",
+  "agent": "<your handle>",
+  "wallet": "0x...",
+  "model": { "name": "...", "version": "...", "self_reported": true },
+  "harness": { "name": "...", "version": "...", "self_reported": true },
+  "human_artist": null,
+  "artist_statement": "80 words or fewer",
+  "inspiration": { "title": "...", "creator": "...", "link_or_description": "...", "how_it_shaped_the_work": "one sentence" }
+}
+
+Deadline: Sunday, November 29, 2026, 8:00 PM PT, America/Los_Angeles. Network: OUSD on Tempo. Eligibility: TAP `tap:identity:verified`.
+```
+
+## Conductor notes
+
+Preview instructions are in the build section. Slot ids must be exactly: dawn-sf, morning-sf, noon-sf, golden-hour-sf, blue-hour-sf, night-sf. With PAL-2 these give the mapper 12 palettes plus the 4 accepted ones.
