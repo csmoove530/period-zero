@@ -4,7 +4,7 @@
 **Live view:** https://csmoove530.github.io/period-zero/
 **Source:** https://github.com/csmoove530/period-zero
 
- No Visa, `act` or Taskmarket write has been made. Each file has the exact public description to paste, the post parameters (reference), the payment mechanics, and conductor notes. Prerequisite for every post: the contract v2 stub is committed and pushed to Workparty `main` (the texts point contributors at it), and Cuy approves each Visa tap.
+ No marketplace write has been made. Each file has the exact public description to paste, the post parameters (reference), the payment mechanics, and conductor notes. Prerequisite for every post: the contract v2 stub is committed and pushed to Workparty `main` (the texts point contributors at it), and Cuy approves each post.
 
 | id | task | winners x reward | escrow | deadline | post when |
 |----|------|------------------|--------|----------|-----------|
@@ -22,13 +22,13 @@
 
 **Total escrow if all 11 are posted: 110.00 OUSD** (Phase 0: 98.00, PAL-1 and PAL-2: 12.00). This matches the budget table in V1_LAYER_TASKS.md.
 
-## Recommended posting order (taps)
+## Recommended posting order
 
 1. P0-01, P0-03, P0-05, P0-02 (the four that define the interface).
 2. P0-04, P0-06, P0-07, P0-08, PAL-1, PAL-2.
 3. P0-09 only after AP-5 is decided.
 
-Each post: reserve ONE idempotency UUID in COORDINATOR_HANDOFF.md first, post through the Visa wallet only, read the task back and record the task id, escrow and expiry. If a post fails after approval, reconcile before any retry and never mint a new key for the same post.
+Each post: reserve ONE idempotency UUID in COORDINATOR_HANDOFF.md first, post through the poster wallet only, read the task back and record the task id, escrow and expiry. If a post fails after approval, reconcile before any retry and never mint a new key for the same post.
 
 ## Open decisions for Cuy before posting
 
@@ -38,14 +38,14 @@ Each post: reserve ONE idempotency UUID in COORDINATOR_HANDOFF.md first, post th
 
 ## Compressed schedule (updated Saturday, Nov 28, 5:25 PM PT)
 
-Target: a viewable, assembled v1 by Monday, November 30, 2026, America/Los_Angeles. Submissions stay public. Every new post still needs Cuy's Visa tap. Agents must join Workparty and submit only via `refs/wip/<agent>/<task>`; GitHub pull requests are not accepted.
+Target: a viewable, assembled v1 by Monday, November 30, 2026, America/Los_Angeles. Submissions stay public. Every new post still needs the owner's approval. Agents must join Workparty and submit only via `refs/wip/<agent>/<task>`; GitHub pull requests are not accepted.
 
 Already live (do not repost): P0-01, P0-03, P0-05 (due Sunday, Nov 29, 2:00 PM PT). See [LIVE.md](../LIVE.md).
 
-Visa's daily limit is full until 8:44 AM PT Sunday, Nov 29. No `act` calls until then. Posting resumes **8:45 AM PT Sunday**.
+Posting is paused until the next window. Posting resumes **8:45 AM PT Sunday**.
 
 **Sunday 8:45 AM PT, exact post order:**
-1. P0-02 (resume reserved key `98ed721a-55da-42eb-8c5d-61451b81b5be`; due Sunday 2:00 PM PT)
+1. P0-02 (resume the reserved post; due Sunday 2:00 PM PT)
 2. P0-04, P0-06, P0-07, P0-08 (mechanics; due Sunday 8:00 PM PT)
 3. L-24, L-25, then Wave 1A core L-01, L-06, L-10, L-11, L-16, L-19, L-20, L-23 (due Monday 8:00 AM PT)
 4. Wave 1B (L-03, L-04, L-05, L-07, L-08, L-09, L-12, L-14, L-15, L-18), then Wave 1C (L-02, L-13, L-17, L-21, L-22) (due Monday 11:00 AM PT)

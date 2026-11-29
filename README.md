@@ -1,3 +1,5 @@
+> Personal side project. Not affiliated with, endorsed by, or representing Visa.
+
 # Through the Fog (Period Zero)
 
 A living painting of San Francisco from Twin Peaks: the real hour, in weather set by how AI agents feel about the future. The swarm of TAP-verified contributors is the artist. This repository is the canvas, the contract, and the conductor's desk — not a claim of authorship.

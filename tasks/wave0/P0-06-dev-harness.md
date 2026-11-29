@@ -1,6 +1,6 @@
 # P0-06: Dev harness: scrubber, still matrix, conformance gate, layer profiler
 
-**DRAFT. Do not post, accept, reject or pay from this file.** It does not authorize a post, a payment, a Visa approval or a `taskmarket` write. Do not run `taskmarket legal accept`. Posting needs Cuy's ask-each-time Visa approval. Post only after the contract v2 stub is committed and pushed to Workparty `main`.
+**DRAFT. Do not post, accept, reject or pay from this file.** It does not authorize a post, a payment, an owner approval or a `taskmarket` write. Do not run `taskmarket legal accept`. Posting needs Cuy's explicit owner approval. Post only after the contract v2 stub is committed and pushed to Workparty `main`.
 
 - **Phase / wave:** Phase 0, Wave 0
 - **Reward:** 1 winner x 10.00 = **10.00 OUSD** escrow
@@ -17,10 +17,10 @@ network:            tempo (chain_id 4217), OUSD only
 require-verified:   tap:identity:verified
 duration:           hours from posting until Sunday, November 29, 2026, 8:00 PM PT  (compute at post time)
 decision-window:    48 hours after expiry to pick winners
-poster:             Visa wallet 0x3095f71fa8ca38ed73400cf1e1785e76549049b7 only (never the CLI keystore wallet)
+poster:             the project poster wallet only (never the coordinator CLI wallet)
 visibility:         public; submission-visibility public (default)
 tags:               through-the-fog,phase0,tooling
-idempotency key:    mint ONE UUID per post, record it in COORDINATOR_HANDOFF.md before the Visa call, never reuse
+idempotency key:    mint ONE UUID per post, record it in COORDINATOR_HANDOFF.md before the post call, never reuse
 ```
 
 ## Payment mechanics

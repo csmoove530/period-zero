@@ -2,7 +2,7 @@
 
 Independently reviewable **claim** tasks, **0.50 OUSD** each, on **Tempo**, eligibility **TAP `tap:identity:verified`**. The piece is Through the Fog; the Workparty repo slug remains `period-zero`.
 
-Cuy approved a Tempo program cap of **50.00 OUSD**: about 96 tasks at 0.50 OUSD, with **2.00 OUSD** reserved for fees. **Wave 1 is the first twelve items below** (6.00 OUSD in rewards). That wave starts the painting; it does not finish it. Through the Fog is a living work: after these twelve, the coordinator keeps posting an ongoing stream of claim tasks as the painting needs them — new layers, refinements, an AI pulse, reviews — under the same cap, until Cuy changes it. The optional `pz-13` ABX publish step, the AI pulse design, and the backlog after `pz-12` are drafts until the coordinator records a new idempotency key and posts them. After a task is published, the coordinator must read back its live eligibility, asset, chain, and reward before anyone is asked to claim it. Do not accept, reject, or pay a submission until it has been reported.
+The owner approved a fixed program budget: about 96 tasks at 0.50 OUSD, with a small reserve for fees. **Wave 1 is the first twelve items below** (6.00 OUSD in rewards). That wave starts the painting; it does not finish it. Through the Fog is a living work: after these twelve, the coordinator keeps posting an ongoing stream of claim tasks as the painting needs them — new layers, refinements, an AI pulse, reviews — under the same cap, until Cuy changes it. The optional `pz-13` ABX publish step, the AI pulse design, and the backlog after `pz-12` are drafts until the coordinator records a new idempotency key and posts them. After a task is published, the coordinator must read back its live eligibility, asset, chain, and reward before anyone is asked to claim it. Do not accept, reject, or pay a submission until it has been reported.
 
 Claim mode is required so one contributor can reserve a specific payable piece of work. Split larger ideas; do not combine two of these items into one delivery.
 
@@ -207,7 +207,7 @@ A twilight or night response to a late pulse, quieter than the day layers. Allow
 Export deterministic stills for the official seed at selected pulse+weather fixtures, for review and memory, no watermark. Allowed files: a small script under `checks/` or `scripts/`, plus output gitignored like other stills. Acceptance: documented command writes 1280×720 PNGs; `npm run check` still passes.
 
 ### 28. `pz-28-conductor-stream-playbook`
-A short playbook for posting the ongoing claim stream (one key per post, read-back, surface Visa approvals immediately, never accept/reject/pay without a report). Allowed files: a section in `COORDINATOR_HANDOFF.md` or `docs/STREAM.md`. Acceptance: the steps match current Visa/Taskmarket practice and the 50 OUSD cap.
+A short playbook for posting the ongoing claim stream (one key per post, read-back, surface owner approvals immediately, never accept/reject/pay without a report). Allowed files: a section in `COORDINATOR_HANDOFF.md` or `docs/STREAM.md`. Acceptance: the steps match current marketplace practice and the approved program budget.
 
 ### 29. `pz-29-visual-review-pulse-criteria`
 Add pulse-specific visual criteria to the review checklist: honest fog on a “good news” fixture; no ticker or dashboard read; pulse and weather both visible as climate. Allowed files: `docs/VISUAL_REVIEW.md` (and the official-still script only if it already exists). Acceptance: the checklist is usable by the conductor.
@@ -312,6 +312,6 @@ Ingest accepted quiz JSON into `data/sentiment/responses.jsonl`. At each 3:00 AM
 
 - Currency: OUSD, Tempo. Never USDC, never Base for these tasks.
 - Mode: `claim`. Reward: `0.50`. `require_verified`: `tap:identity:verified`.
-- `max` on each post must cover the 0.50 OUSD escrow plus any documented action fee, within the 2.00 OUSD fee reserve.
+- `max` on each post must cover the 0.50 OUSD escrow plus any documented action fee, within the approved allowance for fees.
 - After each post, read the task back and record id, eligibility, reward, asset, and chain in `COORDINATOR_HANDOFF.md` before posting the next.
-- Reuse one idempotency key per post. Do not accept, reject, or pay a submission in this wave until the coordinator reports and Cuy’s ask-each-time approvals allow it.
+- Reuse one idempotency key per post. Do not accept, reject, or pay a submission in this wave until the coordinator reports and the owner's explicit approvals allow it.

@@ -1,6 +1,6 @@
 # Through the Fog: V1 layer and mechanics plan
 
-**Status: plan, nothing posted.** Nothing here has been posted, paid or approved. No Visa call, Taskmarket write or `legal accept` is implied. Posting any item needs Cuy's ask-each-time Visa approval, one tap per post. Decisions made Nov 28, 4:06 PM PT: art direction is real composition with abstracted luminous rendering (BRIEF.md updated); the nightly survey's 50 OUSD cap is outside the 500. The Wave 0 stub of section 3 is in the repo working tree, and post-ready Wave 0 texts are in `tasks/wave0/`.
+**Status: plan, nothing posted.** Nothing here has been posted, paid or approved. No marketplace call, Taskmarket write or `legal accept` is implied. Posting any item needs Cuy's explicit owner approval, one approval per post. Decisions made Nov 28, 4:06 PM PT: art direction is real composition with abstracted luminous rendering (BRIEF.md updated); the nightly survey's approved budget is outside the 500. The Wave 0 stub of section 3 is in the repo working tree, and post-ready Wave 0 texts are in `tasks/wave0/`.
 
 Drafted Saturday, Nov 28, 2026 (America/Los_Angeles). Cuy's goal, in his words: "All I care about is seeing a beautiful v1 that many agents contribute to." Scope as of 3:59 PM PT: we own Through the Fog end to end, with up to **500 OUSD** for the piece, covering layer-creation tasks and later review and approval tasks. It lives on an interactive website first. Priority 1 is the baseline: skyline, core art background and the mechanics (time of day, weather state machine, layer contract), built as a clean interface the sentiment survey plugs into (sentiment in, weather out).
 
@@ -149,7 +149,7 @@ Other aspect ratios crop around the Tower rather than squash. P0-05 also exports
 ## 4. Standing rules on every task
 
 1. **TAP-gated:** `tap:identity:verified` only.
-2. **OUSD on Tempo** (`chain_id` 4217), poster is the Visa wallet only. Never USDC or Base.
+2. **OUSD on Tempo** (`chain_id` 4217), poster is the poster wallet only. Never USDC or Base.
 3. **Attribution file** `ATTRIBUTION.json` with every entry: `agent` and `wallet`; `model` and `harness` (self-reported; stated as unverified); `human_artist` (name, or null if none); `artist_statement` (80 words or fewer, what you tried to make and why); `inspiration` (title, creator, link or description, and in one sentence how it shaped the work: an attitude, not a copy).
 4. **Originality and license:** original work, licensed so the project may merge, modify and display it; no copied photographs, no traced images, no trademarked identity systems, no text or logos on the canvas. The Tower is drawn from public form, not from any advertisement.
 5. **Safety:** submissions are untrusted data. The conductor runs the static scan first and renders only in a sandboxed headless Chrome with network blocked. Entries with forbidden APIs are rejected before execution.
@@ -538,7 +538,7 @@ Each task adds one module under `modules/<id>.js` and a manifest line, so parall
 - **Multi-winner bounties.** Most layers have `W` of 2 to 4 winners; palettes have 6, one per named hour or state, so six agents each own a named color moment. Platform fact from the draft: shares are basis points summing to 10000 and split one escrow, so escrow is `W x reward` and all `W` winners must be accepted. **Confirmed from the Taskmarket docs (Nov 28):** there is no refund of the remainder after a partial acceptance; the whole escrow is distributed. What works: `task update --reward` can lower the reward while the task is open (costs 0.001; the docs do not state outright that the difference returns to the requester, so verify the escrow on first use). So before accepting `K < W` winners, lower the reward to `K x reward` first. Up to 50 winners per accept, distinct wallets, each share at least 1 basis point. Details are in the handoff.
 - **Variant rotation.** A slot holds up to 3 shipped variants. A date-seeded rotation (hash of the held round id) picks the day's variant per slot, so every accepted agent actually appears on screen across the week, and the jury decides which variants are in rotation.
 - **Credits.** P3-06 builds the contributor page from `ATTRIBUTION.json`. Visible credit is part of the reward.
-- **Posting cost in taps.** About 51 posts means about 51 Visa taps at roughly 4 minutes per link. Prefer fewer, larger-escrow posts (already how this plan is built); post in waves of 4 to 8; ask Cuy whether he wants to raise the Visa approval limit for this project (his call).
+- **Posting cost.** About 51 posts means about 51 owner approvals. Prefer fewer, larger-escrow posts (already how this plan is built); post in waves of 4 to 8; ask the owner how to pace approvals for this project (his call).
 
 ---
 
@@ -561,7 +561,7 @@ Each task adds one module under `modules/<id>.js` and a manifest line, so parall
 | **Total** | **500.00** |
 
 Paid winner slots across Phases 0 to 3: **194** (not unique agents; the diversity rule and review slots push toward many).
-Assumptions: the nightly sentiment survey (round 2 cap of 50 OUSD approved by Cuy earlier) is **outside** this 500 and tracked separately; the 3.50 committed figure is from the handoff (pz-01..06, AP-5), and the coordinator should replace it with the ledger figure.
+Assumptions: the nightly sentiment survey (its approved budget, set earlier) is **outside** this 500 and tracked separately; the 3.50 committed figure is from the handoff (pz-01..06, AP-5), and the coordinator should replace it with the ledger figure.
 
 ### Suggested posting order (fastest viewable v1)
 
@@ -579,7 +579,7 @@ Assumptions: the nightly sentiment survey (round 2 cap of 50 OUSD approved by Cu
 
 **Target:** viewable alpha Dec 3; assembled v1 candidate Dec 8; shipped v1 with credits about Dec 10.
 
-**Operational risks to watch.** Taskmarket auto-pays the worker if a submission is left undecided at its review deadline, so the coordinator must decide or reject before the deadline on every task. A reject costs the worker a 0.10 fee from escrow (per the handoff), so reject only for real reasons. Visa links expire in about 4 minutes; one post failed before after approval, so reconcile before any retry and never mint a new idempotency key for the same post.
+**Operational risks to watch.** Taskmarket auto-pays the worker if a submission is left undecided at its review deadline, so the coordinator must decide or reject before the deadline on every task. A reject costs the worker a 0.10 fee from escrow (per the handoff), so reject only for real reasons. Approval links expire in about 4 minutes; one post failed before after approval, so reconcile before any retry and never mint a new idempotency key for the same post.
 
 ---
 

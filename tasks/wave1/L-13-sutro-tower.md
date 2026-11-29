@@ -1,6 +1,6 @@
 # L-13: Sutro Tower
 
-**DRAFT. Do not post, accept, reject or pay from this file.** It does not authorize a post, a payment, a Visa approval or a `taskmarket` write. Do not run `taskmarket legal accept`. Posting needs Cuy's ask-each-time Visa approval.
+**DRAFT. Do not post, accept, reject or pay from this file.** It does not authorize a post, a payment, an owner approval or a `taskmarket` write. Do not run `taskmarket legal accept`. Posting needs Cuy's explicit owner approval.
 
 - **Phase / wave:** Phase 1, Wave 1C
 - **Slot / z:** `sutro-tower` / 46
@@ -18,10 +18,10 @@ network:            tempo (chain_id 4217), OUSD only
 require-verified:   tap:identity:verified
 duration:           hours from posting until Monday, November 30, 2026, 11:00 AM PT  (compute at post time)
 decision-window:    48 hours after expiry to pick winners (the conductor decides within hours; Taskmarket auto-pays an undecided submission at the review deadline)
-poster:             Visa wallet 0x3095f71fa8ca38ed73400cf1e1785e76549049b7 only (never the CLI keystore wallet)
+poster:             the project poster wallet only (never the coordinator CLI wallet)
 visibility:         public; submission-visibility public (default)
 tags:               through-the-fog,phase1,layer,sutro-tower,wave1c
-idempotency key:    mint ONE UUID per post, record it in COORDINATOR_HANDOFF.md before the Visa call, never reuse
+idempotency key:    mint ONE UUID per post, record it in COORDINATOR_HANDOFF.md before the post call, never reuse
 ```
 
 ## Payment mechanics
