@@ -35,3 +35,16 @@ Each post: reserve ONE idempotency UUID in COORDINATOR_HANDOFF.md first, post th
 - Commit and push the stub to Workparty `main` (externally visible).
 - Pick the site host (nothing is deployed; see the handoff).
 - Confirm submission visibility: the texts use public (default); reveal_all would hide entries until the task ends but is locked forever, and wip git refs are public anyway.
+
+## Compressed schedule (Cuy: full piece by Monday, Nov 30)
+
+Target: a viewable, assembled v1 by Monday, November 30, 2026, America/Los_Angeles. Nothing below is posted yet. Every post still needs Cuy's Visa tap. Submissions stay public.
+
+**Tonight (Saturday, Nov 28, after the Workparty remote is updated):** post all of Phase 0 except P0-09, plus PAL-1, PAL-2, and the Wave 1A core layers in one batch (parallel, not staggered). Use short windows: Phase 0 mechanics due Sunday, Nov 29, 2:00 PM PT (about 18 hours); palette and Wave 1A layer tasks due Sunday, Nov 29, 8:00 PM PT. P0-09 still waits for AP-5.
+
+**Sunday:** post Wave 1B and 1C as soon as the stub on `main` is in use; windows about 18–24 hours, closing Monday morning. Open the first juries (R-01, then R-02–R-06 as slots fill) with 8–12 hour review windows.
+
+**Monday:** assemble, run the composite jury (R-07), fix seams (P3-01), and ship a public v1 on the live site. Anything that misses the cut slips to a same-week v1.1, not a second piece.
+
+Post-ready texts and Visa post parameters for Phase 0 and the two palette bounties are in this folder. Layer-task texts for L-01–L-25 still need the same paste-ready treatment before those posts (the plan in V1_LAYER_TASKS.md is the source). Recompute `--duration` hours at post time from these new deadlines. Escrow and TAP settings do not change.
+

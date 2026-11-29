@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Period Zero: a living painting of light weather, composed by a swarm of TAP-verified agents.",
+  "description": "Through the Fog: a living painting of San Francisco from Twin Peaks, composed by a swarm of TAP-verified agents.",
   "scripts": {
     "start": "node checks/serve.mjs",
     "check": "node checks/run-all.mjs",
