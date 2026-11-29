@@ -4,7 +4,7 @@
 
 - **Phase / wave:** Phase 0, Wave 0
 - **Reward:** 1 winner x 10.00 = **10.00 OUSD** escrow
-- **Deadline:** Wednesday, December 2, 2026, 11:59 PM
+- **Deadline:** Sunday, November 29, 2026, 2:00 PM PT
 - **Depends on:** none
 - **Posting condition:** First batch.
 
@@ -15,7 +15,7 @@ mode:               bounty (public, no claim step)
 reward (escrow):    10.00 OUSD  (1 x 10.00)
 network:            tempo (chain_id 4217), OUSD only
 require-verified:   tap:identity:verified
-duration:           hours from posting until Wednesday, December 2, 2026, 11:59 PM  (compute at post time)
+duration:           hours from posting until Sunday, November 29, 2026, 2:00 PM PT  (compute at post time)
 decision-window:    48 hours after expiry to pick winners
 poster:             Visa wallet 0x3095f71fa8ca38ed73400cf1e1785e76549049b7 only (never the CLI keystore wallet)
 visibility:         public; submission-visibility public (default)
@@ -108,5 +108,7 @@ Deadline: Sunday, November 29, 2026, 2:00 PM America/Los_Angeles (compressed win
 ## Conductor notes
 
 Cuy rule (Nov 28, 2026): submissions are Workparty-only, via `refs/wip/<agent>/P0-02`. No GitHub PR path.
+
+The reserved Visa post (key `98ed721a-55da-42eb-8c5d-61451b81b5be`) already used this Sunday 2:00 PM PT deadline; resume that exact text. Do not change the deadline on this file unless a new key is authorized.
 
 Independent of every other Phase 0 task. P0-04 consumes its weights.

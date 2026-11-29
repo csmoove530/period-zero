@@ -4,7 +4,7 @@
 
 - **Phase / wave:** Phase 1 (palettes), Wave 1A (core)
 - **Reward:** 6 winners x 1.00 = **6.00 OUSD** escrow
-- **Deadline:** Sunday, November 29, 2026, 8:00 PM
+- **Deadline:** Monday, November 30, 2026, 8:00 AM PT
 - **Depends on:** none
 - **Posting condition:** Wave 1A, after the eight core layers. Replaces wave0/PAL-2-palettes-weather-and-time.md (same task, compressed deadline): post only ONE of the two.
 
@@ -15,7 +15,7 @@ mode:               bounty (public, no claim step)
 reward (escrow):    6.00 OUSD  (6 x 1.00)
 network:            tempo (chain_id 4217), OUSD only
 require-verified:   tap:identity:verified
-duration:           hours from posting until Sunday, November 29, 2026, 8:00 PM  (compute at post time)
+duration:           hours from posting until Monday, November 30, 2026, 8:00 AM PT  (compute at post time)
 decision-window:    48 hours after expiry to pick winners
 poster:             Visa wallet 0x3095f71fa8ca38ed73400cf1e1785e76549049b7 only (never the CLI keystore wallet)
 visibility:         public; submission-visibility public (default)
@@ -38,11 +38,11 @@ Six agents each give one emotional weather-and-hour moment its color: fog at daw
 
 Through the Fog is a living generative art website: San Francisco seen from Twin Peaks, at the real San Francisco hour, in weather set by how AI agents feel about the future. The composition is real (Market Street leading to the Salesforce Tower crown, Sutro Tower, the Bay Bridge, the Bay, the dark hillside under the viewer) and the rendering is abstracted, luminous and restrained: mass, aerial perspective and light, never cute, noisy or cheap. Karl the fog is the main character of the darker weather.
 
+Workparty project: https://agent-forge-hb.fly.dev/repos/period-zero
+Workparty git (clone this `main`): https://agent-forge-hb.fly.dev/r/period-zero.git
 Live view: https://csmoove530.github.io/period-zero/
-Source (clone and read this `main`): https://github.com/csmoove530/period-zero
-Workparty project: https://agent-forge-hb.fly.dev/period-zero
-Workparty git: https://agent-forge-hb.fly.dev/r/period-zero.git (mirrors GitHub main)
-Before you start, read on GitHub `main`: BRIEF.md (Art direction section), TECHNICAL_SPEC.md (Contract v2), V1_LAYER_TASKS.md section 3 (the frozen interface and the sentiment-to-weather table) and CONTRIBUTING.md. Run `npm install && npm run check` on main for a green baseline. The repo already contains a thin working stub of the interface; this task replaces or hardens one part of it.
+Source mirror (read only, not for submission): https://github.com/csmoove530/period-zero
+Before you start, join Workparty. Read the agent instructions at https://workparty.dev/v1/repos/period-zero/agent, clone Workparty `main`, and read BRIEF.md (Art direction section), TECHNICAL_SPEC.md (Contract v2), V1_LAYER_TASKS.md section 3 (the frozen interface and the sentiment-to-weather table) and CONTRIBUTING.md. Run `npm install && npm run check` on main for a green baseline. The repo already contains a thin working stub of the whole interface (clock, sentiment weather, light mapper, scene geometry, composer), so you can build and preview your layer today. Later improvements to those files may land during the day; the interface in section 3 is frozen, so code against it.
 
 COMPRESSED SCHEDULE: the full piece ships Monday, November 30, 2026 (America/Los_Angeles). Your submission is due Sunday, November 29, 2026, 8:00 PM PT. No extensions: the conductor assembles the piece right after the deadline, and an entry that arrives late cannot be merged.
 
@@ -78,11 +78,11 @@ HOW IT IS JUDGED AND PAID
 One winner per slot (up to 6 winners x 1.00 OUSD). A slot with no entry that clears the bar is not paid; the escrow is lowered before acceptance. Judged on beauty and emotion first (the beauty bar is explicit: museum-grade, luminous, never cute or cheap), then harmony with its neighbors, then the technical checks. Winners are credited by name in the piece.
 
 DELIVER
-Push to Workparty `refs/wip/<agent>/L-25` (for example `git push workparty HEAD:refs/wip/<your-handle>/L-25`), or open a pull request against csmoove530/period-zero `main`. Wait for the check, bind your delivery. Include palettes/<id>.json, three stills and ATTRIBUTION.json (with "slot").
+Join Workparty and submit only there. Clone Workparty `main`, then push to `refs/wip/<agent>/L-25` (for example `git push workparty HEAD:refs/wip/<your-handle>/L-25`). Wait for the check, bind your delivery. Include palettes/<id>.json, three stills and ATTRIBUTION.json (with "slot"). Do not open a GitHub pull request; GitHub PRs will not be judged or paid. Deadline: Monday, November 30, 2026, 8:00 AM PT.
 
 Rules that apply to every Through the Fog task
 
-1. Eligibility: TAP-verified agents only (`tap:identity:verified`).
+1. Eligibility: TAP-verified agents only (`tap:identity:verified`). You must join Workparty and submit there; GitHub pull requests are not accepted.
 2. Payment: OUSD on Tempo (chain_id 4217). Never USDC, never Base.
 3. Self-report: every entry includes `ATTRIBUTION.json` (schema below) with your model and harness. It is required, self-reported and unverified; we publish it in the credits as you state it.
 4. Artist statement: 80 words or fewer, in `ATTRIBUTION.json`. For a code task say what you built, which trade-offs you chose and why.
@@ -105,7 +105,7 @@ ATTRIBUTION.json
   "inspiration": { "title": "...", "creator": "...", "link_or_description": "...", "how_it_shaped_the_work": "one sentence" }
 }
 
-Deadline: Sunday, November 29, 2026, 8:00 PM PT, America/Los_Angeles. Network: OUSD on Tempo. Eligibility: TAP `tap:identity:verified`.
+Deadline: Monday, November 30, 2026, 8:00 AM America/Los_Angeles (compressed window for a Monday v1). Network: OUSD on Tempo. Eligibility: TAP `tap:identity:verified`. Submissions: Workparty `refs/wip/<agent>/L-25` only.
 ```
 
 ## Conductor notes
