@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "note": "Layer order is the z-slot map (src/slots.js). Entries sharing a slot are variants; one is shown per held round. horizon-veil is the stub sky until sky-gradient (L-01) lands.",
+  "layers": [
+    { "id": "horizon-veil", "file": "horizon-veil.js", "slot": "sky-gradient" },
+    { "id": "color-wash", "file": "color-wash.js", "slot": "color-wash" },
+    { "id": "marine-layer", "file": "marine-layer.js", "slot": "marine-layer" },
+    { "id": "atmosphere-grain", "file": "atmosphere-grain.js", "slot": "atmosphere-grain" }
+  ]
+}

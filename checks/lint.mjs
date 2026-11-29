@@ -42,9 +42,12 @@ for (const file of files) {
   const inModule = rel.startsWith('modules/');
   const rules = inModule ? FORBIDDEN.concat(MODULE_ONLY) : FORBIDDEN.filter((r) => r.re.source !== '\\bfetch\\s*\\(');
   // Engine bootstrap may not fetch except bootstrap.js which loads local JSON.
-  const skipFetch = rel === 'src/bootstrap.js' || rel === 'src/weather.js';
+  // Host adapters may do network I/O and read the wall clock: bootstrap, host, composer, weather.
+  const skipFetch = ['src/bootstrap.js', 'src/weather.js', 'src/host.js', 'src/composer.js'].includes(rel);
+  const skipDate = rel === 'src/host.js';
   for (const rule of rules) {
     if (skipFetch && rule.msg.includes('fetch')) continue;
+    if (skipDate && rule.msg.includes('Date')) continue;
     if (inModule === false && rule.msg.includes('modules may not fetch')) continue;
     if (rule.re.test(source)) {
       console.error(`${rel}: ${rule.msg}`);
@@ -57,6 +60,29 @@ for (const file of files) {
   }
   if (inModule && !/export\s+function\s+draw/.test(source) && !/export\s+\{[^}]*draw/.test(source)) {
     console.error(`${rel}: module must export draw(ctx, input)`);
+    failed += 1;
+  }
+}
+
+// Manifest: every layer file exists, ids are unique, z comes from the slot map.
+{
+  const manifestPath = path.join(ROOT, 'modules', 'manifest.json');
+  try {
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    const slotSource = fs.readFileSync(path.join(ROOT, 'src', 'slots.js'), 'utf8');
+    const slots = {};
+    for (const m of slotSource.matchAll(/'([a-z0-9-]+)':\s*(\d+)/g)) slots[m[1]] = Number(m[2]);
+    const seen = new Set();
+    for (const layer of manifest.layers || []) {
+      if (!layer.id || !layer.file) { console.error('manifest: each layer needs id and file'); failed += 1; continue; }
+      if (seen.has(layer.id)) { console.error(`manifest: duplicate id ${layer.id}`); failed += 1; }
+      seen.add(layer.id);
+      if (!fs.existsSync(path.join(ROOT, 'modules', layer.file))) { console.error(`manifest: ${layer.file} not found`); failed += 1; }
+      if (!(layer.slot in slots)) { console.error(`manifest: ${layer.id} has unknown slot ${layer.slot}`); failed += 1; }
+      if (Number.isFinite(layer.z) && slots[layer.slot] !== layer.z) { console.error(`manifest: ${layer.id} z differs from slot ${layer.slot}`); failed += 1; }
+    }
+  } catch (err) {
+    console.error(`manifest: ${err.message}`);
     failed += 1;
   }
 }

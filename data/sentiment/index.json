@@ -1,0 +1,1 @@
+{"schema_version":1,"round_id":"placeholder","method":"fixture","n":0,"sky_state":"haze","turbulence":0.3,"clarity":0.4,"held_from":null,"held_until":null,"note":"Placeholder until the nightly pipeline (P0-08) writes the real held record. Missing or invalid falls back to haze, clarity 0.4."}

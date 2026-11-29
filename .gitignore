@@ -8,3 +8,9 @@ checks/output/
 .session/
 push-token*
 .git-credentials
+# Survey responses (wallets, payment ids, free-text reasons) and local review dumps
+data/sentiment/responses.jsonl
+tmp12/
+tmp12b/
+*.bak
+*.bak-*
