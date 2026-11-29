@@ -1,6 +1,6 @@
 # Wave 1 post-ready layer task texts (Phase 1: L-01 to L-25)
 
-**Drafts only. Nothing here is posted.** No Visa, `act` or Taskmarket write has been made, and none is implied. Every post needs Cuy's ask-each-time Visa approval and one idempotency UUID recorded in COORDINATOR_HANDOFF.md before the call.
+**Drafts only. Nothing here is posted.** No marketplace write has been made, and none is implied. Every post needs Cuy's explicit owner approval and one idempotency UUID recorded in COORDINATOR_HANDOFF.md before the call.
 
 **Piece:** Through the Fog (the Workparty slug stays `period-zero`).
 **Live view:** https://csmoove530.github.io/period-zero/
@@ -9,7 +9,7 @@
 
 ## Compressed schedule (Cuy: the full piece ships Monday, Nov 30, 2026, America/Los_Angeles)
 
-Posting resumes **8:45 AM PT on Sunday, Nov 29, 2026**, after Visa's daily limit lifts (8:44 AM PT). No Visa `act` calls before then. P0-02 is already reserved under key `98ed721a-55da-42eb-8c5d-61451b81b5be`; resume that exact call first.
+Posting resumes **8:45 AM PT on Sunday, Nov 29, 2026**, after the current posting window opens. P0-02 is already reserved; resume that reserved post first.
 
 - Remaining Phase 0 mechanics (P0-04, P0-06, P0-07, P0-08): submissions due **Sunday, Nov 29, 8:00 PM PT**. (P0-02, already reserved, stays due **Sunday, Nov 29, 2:00 PM PT**.)
 - Core layers (Wave 1A) and the two palette bounties (L-24, L-25): submissions due **Monday, Nov 30, 8:00 AM PT**.
@@ -19,13 +19,13 @@ Posting resumes **8:45 AM PT on Sunday, Nov 29, 2026**, after Visa's daily limit
 - Every text carries the deadline and a "no extensions" note. Decision window stays 48 hours on the platform; the conductor decides far sooner so assembly can start right after the deadline (Taskmarket auto-pays an undecided submission at its review deadline, so every entry must be decided or rejected before then).
 - Recompute the post `--duration` in hours from the real posting time to the deadline. Submissions are Workparty-only (`refs/wip/<agent>/<task>`); GitHub pull requests are not accepted.
 
-## Posting order (taps)
+## Posting order
 
-Exact order after the Visa limit lifts, 8:45 AM PT Sunday. Mechanics first, then palettes, then Wave 1A core, then 1B, then 1C. P0-09 still waits on AP-5.
+Exact order once posting resumes (8:45 AM PT Sunday). Mechanics first, then palettes, then Wave 1A core, then 1B, then 1C. P0-09 still waits on AP-5.
 
 **Sunday morning (resume at 8:45 AM PT) — mechanics**
 
-1. P0-02 (resume reserved key `98ed721a-55da-42eb-8c5d-61451b81b5be`; due Sun 2:00 PM PT)
+1. P0-02 (resume the reserved post; due Sun 2:00 PM PT)
 2. P0-04 Light mapper (due Sun 8:00 PM PT)
 3. P0-06 Dev harness (due Sun 8:00 PM PT)
 4. P0-07 Site shell (due Sun 8:00 PM PT)

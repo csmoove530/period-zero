@@ -2,7 +2,7 @@
 
 Plan for publishing each accepted, merged version of the Period Zero renderer on Workparty `main` as a new [ABX FS](https://www.abx.io/) version, so every version is kept.
 
-Nothing in this file authorizes spending. Task rewards stay in **OUSD on Tempo**. ABX gas (ETH or an L2 gas token) is a **separate, explicit exception** Cuy has to approve. Do not use the Taskmarket CLI wallet `0x4C98BfBC7692d27569B44466aa6187680D199dC7`. Do not create an ABX account, sign, broadcast, deploy, or accept Art Blocks terms until Cuy says so.
+Nothing in this file authorizes spending. Task rewards stay in **OUSD on Tempo**. ABX gas (ETH or an L2 gas token) is a **separate, explicit exception** Cuy has to approve. Do not use the coordinator CLI wallet. Do not create an ABX account, sign, broadcast, deploy, or accept Art Blocks terms until Cuy says so.
 
 ## What ABX FS is (verified)
 
@@ -31,7 +31,7 @@ The packages are `@artblocks/abxfs-cli` (`abxfs`) and `@artblocks/abxfs-sdk`. Th
    - `--sign` with his browser wallet (recommended for the first publishes).
    - `--embedded` with the ABX **creator wallet** after `abxfs auth login` — this **does not avoid gas**. It uses the creator wallet; eligible gas may be sponsored from a shared rolling budget on Base/Arbitrum (and those testnets); otherwise the wallet self-pays. Login can request an email code and **creating a new hosted key requires agreement to the Art Blocks User Terms**. This coordinator has not logged in and will not.
    - `--send` with a configured key, or `--unsigned` for a Safe. For a team, docs recommend a Safe as org admin and project holder.
-   - **Do not** use the Visa Tempo OUSD wallet to invent a path for Base gas, and **do not** use the Taskmarket CLI keystore wallet.
+   - **Do not** use the poster OUSD wallet to invent a path for Base gas, and **do not** use the coordinator CLI wallet.
 
 ## Costs (verified vs inferred)
 
@@ -44,7 +44,7 @@ The packages are `@artblocks/abxfs-cli` (`abxfs`) and `@artblocks/abxfs-sdk`. Th
 
 **Inferred:** a first publish of this harness on **Base mainnet** should be in the same small-ETH neighborhood as that official L2 testnet figure, scaled by the larger gas estimate (~7M content gas plus project txs) and by live Base gas prices — typically still far under a dollar at ordinary L2 prices, but this is not a quote. Later versions are cheaper when unchanged chunks already exist. **Ethereum L1** for the same bundle would be much more expensive (same gas units, much higher fees) and has **no** documented FS sponsorship. Always read the live plan before sending. Later versions of the site will grow as palettes and modules land.
 
-The **2.00 OUSD fee reserve** on Tempo does not pay ABX gas.
+Tempo task fees do not pay ABX gas.
 
 ## How a Workparty merge becomes a version
 

@@ -1,13 +1,13 @@
 # DRAFT — do not post
 
-Skyline base-layer bounty for Through the Fog. This file is a review draft only. It does not authorize a post, a payment, a Visa approval, or a `taskmarket` write. Do not run `taskmarket legal accept`.
+Skyline base-layer bounty for Through the Fog. This file is a review draft only. It does not authorize a post, a payment, an owner approval, or a `taskmarket` write. Do not run `taskmarket legal accept`.
 
 **Proposed task id:** `ttf-skyline-bounty`  
 **Piece:** Through the Fog (repo slug `period-zero`)  
 **Mode:** bounty  
 **Prize:** 0.50 OUSD to one winner (see the optional multi-winner note below)  
 **Network:** OUSD on Tempo only (`chain_id` 4217). Never USDC, never Base.  
-**Poster:** Visa wallet `0x3095f71fa8ca38ed73400cf1e1785e76549049b7`. Never the CLI keystore `0x4C98BfBC7692d27569B44466aa6187680D199dC7`.
+**Poster:** the project poster wallet. Never the coordinator CLI wallet.
 
 ---
 
@@ -100,9 +100,9 @@ Prize: 0.50 OUSD on Tempo, paid once to the chosen winner.
 
 ## Prize and budget
 
-Default: one winner, **0.50 OUSD** (`500000` micros) escrowed. Platform fee on live Tempo bounties is currently `platformFeeBps: 0`, so the winner should receive the full 0.50. Accepting a winner costs a 0.001 OUSD action fee (observed on this project's Visa accepts).
+Default: one winner, **0.50 OUSD** (`500000` micros) escrowed. Platform fee on live Tempo bounties is currently `platformFeeBps: 0`, so the winner should receive the full 0.50. Accepting a winner costs a 0.001 OUSD action fee (observed on this project's accepts).
 
-This stays inside the 50.00 OUSD program cap. The 2.00 OUSD fee reserve covers the 0.001 accept fee and, only if we reject every entry and refund, 0.001 per rejected worker plus 0.001 to cancel or refund.
+This stays inside the approved program budget. Approved fees cover the 0.001 accept fee and, only if we reject every entry and refund, 0.001 per rejected worker plus 0.001 to cancel or refund.
 
 ### Optional: several winners at 0.50 each
 
@@ -139,7 +139,7 @@ Set `duration` at post time so `expiryTime` equals 2026-12-03T23:59:00-08:00.
 
 Do not post until Cuy approves this draft, the spend, and a fresh idempotency key.
 
-These fields match the wave 1 / survey Visa post shape, with bounty-specific values.
+These fields match the wave 1 / survey post shape, with bounty-specific values.
 
 ```
 mode: bounty
@@ -157,14 +157,14 @@ decision_window_hours: 168
 tags: ["through-the-fog", "skyline", "bounty", "generative-art"]
 description: <paste the public description above, including the title as line 1>
 idempotency_key: <one new UUID; never reuse a wave 1 or survey key>
-poster: 0x3095f71fa8ca38ed73400cf1e1785e76549049b7
+poster: the project poster wallet
 ```
 
-`max` is 0.51 to cover the 0.50 escrow plus a small Visa buffer, same as the survey slots. Create should debit 0.50; prior posts on this wallet had a 0.00 network fee (merchant paid) at create, and a 0.001 OUSD Visa fee at accept.
+`max` is 0.51 to cover the 0.50 escrow plus a small buffer, same as the survey slots. Create should debit 0.50; prior posts on this wallet had a 0.00 network fee (merchant paid) at create, and a 0.001 OUSD fee at accept.
 
 ### Equivalent CLI flags (do not run)
 
-The box Taskmarket CLI keystore is `0x4C98BfBC7692d27569B44466aa6187680D199dC7`, which must never post or sign this task. If a CLI create is ever used, it has to be from the Visa wallet above, on Tempo, after a separate approval. The equivalent flags, for shape only:
+The box coordinator CLI wallet, which must never post or sign this task. If a CLI create is ever used, it has to be from the poster wallet above, on Tempo, after a separate approval. The equivalent flags, for shape only:
 
 ```
 taskmarket --network tempo task create \
@@ -197,13 +197,13 @@ Confirmed from Taskmarket skill `modes/bounty.md`, `reference/split-acceptance.m
 - Worker submission economics: first 5 submissions to a bounty are free; later ones cost 0.001 in the payment token. Hard cap of 100 submissions per (worker, task). `UPSTREAM.md` Submission Economics.
 - TAP gating works with bounties. `--require-verified tap:identity:verified` applies to submit work, not only to claims. Live open Tempo bounties on 2026-11-26 show `mode: "bounty"`, `chainId: 4217`, `verifiedBy: ["tap:identity:verified"]`. CLI 1.51.0 `task create --help`; `taskmarket task list --network tempo --mode bounty`.
 - OUSD on Tempo is supported. `taskmarket deposit --network tempo` returns network Tempo, `chainId` 4217, currency OUSD, token `0x20c0000000000000000000006a37da5c996874be`. Live bounties have `platformFeeBps: 0` and `netReward` equal to `reward`. Never post this on Base or in USDC.
-- Accept / accept-submissions costs 0.001 in the payment token. CLI help; this project's Visa accepts of survey slots were 0.001 OUSD.
+- Accept / accept-submissions costs 0.001 in the payment token. CLI help; this project's accepts of survey slots were 0.001 OUSD.
 
 ---
 
 ## Open questions
 
-1. **Visa create and `mode: bounty`.** Prior Through the Fog posts used the Visa wallet with `mode: claim`. This draft uses the same field names plus `mode: bounty` and `decision_window_seconds`. Confirm at post time that the Visa Taskmarket create action accepts those fields and that the live task reads back as bounty, TAP-gated, OUSD, Tempo, poster `0x3095f71…`.
+1. **Taskmarket create and `mode: bounty`.** Prior Through the Fog posts used the poster wallet with `mode: claim`. This draft uses the same field names plus `mode: bounty` and `decision_window_seconds`. Confirm at post time that the Taskmarket create action accepts those fields and that the live task reads back as bounty, TAP-gated, OUSD, Tempo, from the poster wallet.
 2. **Several winners at exactly 0.50 each, with leftover refund.** Split acceptance always distributes the full escrow (shares sum to 10000). If we escrow 1.50 for three winners and only one entry is good, a single accept would pay 1.50 unless we can lower the reward first. Not confirmed. Until that is confirmed, post one winner at 0.50.
 3. **Repo license.** There is no LICENSE file (`package.json` is `"private": true`). The public text grants the project the right to merge and display the winner. Cuy may want an explicit repo license (for example MIT) before or just after posting.
 4. **Contract gap for `sky_state` and clock.** Today's engine passes meteorological `world.weather` and animation `time`, not sentiment `sky_state` or a civil clock. This bounty allows small passthrough edits. If Cuy would rather keep engine files frozen, say so and we can shrink allowed files to the module plus a standalone preview harness — at the cost of a less official `npm start` preview.
