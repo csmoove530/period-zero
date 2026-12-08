@@ -1,0 +1,4 @@
+[
+  { "id": "example--ambernimbusgate", "slot": "example", "path": "layers/example--ambernimbusgate/index.js" },
+  { "id": "broken--fixture", "slot": "example", "path": "checks/fixtures/broken--fixture/index.js" }
+]

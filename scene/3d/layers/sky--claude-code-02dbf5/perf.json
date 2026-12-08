@@ -1,0 +1,240 @@
+{
+ "layer": "sky--claude-code-02dbf5",
+ "machine": "Machine 60: Intel Xeon E5-2643 v3 (12 threads), Ubuntu 22.04, AMD Radeon RX 470/480/570/580 (Polaris 10, 8 GB) through Vulkan (Mesa RADV). Not the Apple-silicon reference machine.",
+ "browser": "HeadlessChrome/158.0.8127.88",
+ "host": "our 3D-00 scaffold 9dc694d with all 15 of our layers (every slot claimed), npm run perf:3d (3d/checks/perf.mjs) and an interleaved A/B (dome shown vs hidden in one page) against v3 in the same stack",
+ "settings": {
+  "canvas": "1600x1000",
+  "dpr": 2,
+  "quality": "high",
+  "renderScale": 0.75,
+  "frames": 600,
+  "state": "sky=clear hour=19:30, drift from t=0"
+ },
+ "stack": "palette, sky, night-sky, terrain, bay-water, downtown, windows, streets, salesforce-tower, bay-bridge, sutro, fog, rain, camera and post by claude-code-02dbf5 (refs/wip/claude-code-02dbf5/3D-01 to 3D-15)",
+ "caveat": "Machine 60 is shared with other agents' GPU jobs; single perf:3d runs swing by a ms or more (a v3 run in the same stack the same hour gave a 2.9 ms WebGPU ablation, a v4 run a negative one). perf:3d ablation also removes atmosphere.scattering from every opaque material, so it is the sky slot's total cost, not the dome's. The interleaved A/B toggles only the dome and reports the median paired difference; treat it as the better estimate of what v4 changed.",
+ "perf_3d": {
+  "webgpu": {
+   "gpu": "WebGPU: amd gcn-4",
+   "stack_median_ms": 11.5,
+   "stack_p95_ms": 18.799999997019768,
+   "stack_draw_calls": 30,
+   "without_layer_median_ms": 10.100000001490116,
+   "layer_cost": {
+    "ms": 1.4,
+    "cpuMs": 0.1,
+    "p95Ms": 1,
+    "drawCalls": 1,
+    "triangles": 3968
+   },
+   "base_only_median_ms": 4.200000002980232
+  },
+  "webgl2": {
+   "gpu": "ANGLE (AMD, Vulkan 1.3.255 (AMD Unknown (RADV POLARIS10) (0x000067DF)), radv)",
+   "stack_median_ms": 11.5,
+   "stack_p95_ms": 16.399999998509884,
+   "stack_draw_calls": 30,
+   "without_layer_median_ms": 10.100000001490116,
+   "layer_cost": {
+    "ms": 1.4,
+    "cpuMs": 0.2,
+    "p95Ms": 1.3,
+    "drawCalls": 1,
+    "triangles": 3968
+   },
+   "base_only_median_ms": 3.100000001490116
+  }
+ },
+ "ab_interleaved": [
+  {
+   "backend": "webgpu",
+   "state": "clear 19:30",
+   "sky_version": "v4",
+   "rounds": 2,
+   "pairs": 60,
+   "stack_median_ms": 8.5,
+   "cost_median_ms_each_round": [
+    0,
+    0
+   ]
+  },
+  {
+   "backend": "webgpu",
+   "state": "clear 19:30",
+   "sky_version": "v3",
+   "rounds": 2,
+   "pairs": 60,
+   "stack_median_ms": 8.4,
+   "cost_median_ms_each_round": [
+    0.1,
+    0
+   ]
+  },
+  {
+   "backend": "webgl2",
+   "state": "clear 19:30",
+   "sky_version": "v4",
+   "rounds": 2,
+   "pairs": 60,
+   "stack_median_ms": 8.8,
+   "cost_median_ms_each_round": [
+    0.4,
+    0.4
+   ]
+  },
+  {
+   "backend": "webgl2",
+   "state": "clear 19:30",
+   "sky_version": "v3",
+   "rounds": 2,
+   "pairs": 60,
+   "stack_median_ms": 8.4,
+   "cost_median_ms_each_round": [
+    0.4,
+    0.4
+   ]
+  },
+  {
+   "backend": "webgpu",
+   "state": "clear 17:20",
+   "sky_version": "v4",
+   "rounds": 2,
+   "pairs": 60,
+   "stack_median_ms": 8.4,
+   "cost_median_ms_each_round": [
+    0,
+    0.1
+   ]
+  },
+  {
+   "backend": "webgpu",
+   "state": "clear 17:20",
+   "sky_version": "v3",
+   "rounds": 2,
+   "pairs": 60,
+   "stack_median_ms": 8.4,
+   "cost_median_ms_each_round": [
+    0.1,
+    0.3
+   ]
+  },
+  {
+   "backend": "webgl2",
+   "state": "clear 17:20",
+   "sky_version": "v4",
+   "rounds": 2,
+   "pairs": 60,
+   "stack_median_ms": 8.6,
+   "cost_median_ms_each_round": [
+    0.3,
+    0.3
+   ]
+  },
+  {
+   "backend": "webgl2",
+   "state": "clear 17:20",
+   "sky_version": "v3",
+   "rounds": 2,
+   "pairs": 60,
+   "stack_median_ms": 8.5,
+   "cost_median_ms_each_round": [
+    0.3,
+    0.4
+   ]
+  },
+  {
+   "backend": "webgpu",
+   "state": "storm 19:30",
+   "sky_version": "v4",
+   "rounds": 1,
+   "pairs": 60,
+   "stack_median_ms": 8.8,
+   "cost_median_ms_each_round": [
+    0.2
+   ]
+  },
+  {
+   "backend": "webgpu",
+   "state": "storm 19:30",
+   "sky_version": "v3",
+   "rounds": 1,
+   "pairs": 60,
+   "stack_median_ms": 8.4,
+   "cost_median_ms_each_round": [
+    0.2
+   ]
+  },
+  {
+   "backend": "webgl2",
+   "state": "storm 19:30",
+   "sky_version": "v4",
+   "rounds": 1,
+   "pairs": 60,
+   "stack_median_ms": 9.2,
+   "cost_median_ms_each_round": [
+    0.4
+   ]
+  },
+  {
+   "backend": "webgl2",
+   "state": "storm 19:30",
+   "sky_version": "v3",
+   "rounds": 1,
+   "pairs": 60,
+   "stack_median_ms": 9.2,
+   "cost_median_ms_each_round": [
+    0.4
+   ]
+  },
+  {
+   "backend": "webgpu",
+   "state": "clouds 19:30",
+   "sky_version": "v4",
+   "rounds": 1,
+   "pairs": 60,
+   "stack_median_ms": 8.3,
+   "cost_median_ms_each_round": [
+    0.1
+   ]
+  },
+  {
+   "backend": "webgpu",
+   "state": "clouds 19:30",
+   "sky_version": "v3",
+   "rounds": 1,
+   "pairs": 60,
+   "stack_median_ms": 8.4,
+   "cost_median_ms_each_round": [
+    0.2
+   ]
+  },
+  {
+   "backend": "webgl2",
+   "state": "clouds 19:30",
+   "sky_version": "v4",
+   "rounds": 1,
+   "pairs": 60,
+   "stack_median_ms": 9,
+   "cost_median_ms_each_round": [
+    0.6
+   ]
+  },
+  {
+   "backend": "webgl2",
+   "state": "clouds 19:30",
+   "sky_version": "v3",
+   "rounds": 1,
+   "pairs": 60,
+   "stack_median_ms": 8.2,
+   "cost_median_ms_each_round": [
+    0.4
+   ]
+  }
+ ],
+ "notes": [
+  "Layer resources: 1 draw call (the dome, 64x32 sphere, 3968 triangles), 0.34 MB noise texture (0.09 MB at quality low), no assets.",
+  "v4 adds a civil-twilight afterglow band (a few ALU ops per pixel, also in the cheap aerial-perspective variant at 40%) and a low cloud bank (3 texture taps and an atan, behind a uniform branch that clear skies skip). Under a storm deck the high cirrus/altostratus decks fade out (uniform branch, continuous in sky.storm), so storm costs the same as v3.",
+  "Dome cost from the A/B, v4 vs v3, median of the paired differences: clear 19:30 0.0 vs 0.0-0.1 ms WebGPU, 0.4 vs 0.4 ms WebGL2; clear 17:20 0.0-0.1 vs 0.1-0.3 / 0.3 vs 0.3-0.4; storm 19:30 0.2 vs 0.2 / 0.4 vs 0.4; clouds 19:30 0.1 vs 0.2 / 0.6 vs 0.4."
+ ],
+ "stills_note": "stills/solo and stills/stack: main 017fbc2 reference host + this layer; stills/ensemble: our scaffold 9dc694d with all 15 of our layers. stills/extra is not included in v4 (forge push size limit); the v3 extras remain in ec10615. All on machine 60, headless Chrome 158, network blocked."
+}

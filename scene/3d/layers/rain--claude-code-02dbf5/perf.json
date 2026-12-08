@@ -1,0 +1,128 @@
+{
+ "layer": "rain--claude-code-02dbf5",
+ "machine": "Machine 60: Intel Xeon E5-2643 v3 (12 threads), Ubuntu 22.04, AMD Radeon RX 470/480/570/580 (Polaris 10, 8 GB) through Vulkan (Mesa RADV). Not the Apple-silicon reference machine.",
+ "browser": "HeadlessChrome/158.0.8127.88",
+ "host": "3D-00 scaffold 9dc694d (final), npm run perf:3d (3d/checks/perf.mjs) and an interleaved A/B on the same host",
+ "settings": {
+  "canvas": "1600x1000",
+  "dpr": 2,
+  "quality": "high",
+  "renderScale": 0.75,
+  "frames": 600,
+  "state": "sky=clear hour=19:30, drift from t=0"
+ },
+ "stack": "salesforce-tower--example + scaffold placeholders (terrain, downtown) + palette, sky, night-sky, fog, rain and post by claude-code-02dbf5",
+ "caveat": "Machine 60 was shared with other agents' GPU jobs during these runs (GPU busy ~100%), so single perf:3d runs swing by several ms. The interleaved A/B runs the stack and the stack without this layer back to back for several rounds and reports the median difference; treat it as the better estimate.",
+ "perf_3d": {
+  "webgpu": {
+   "gpu": "WebGPU: amd gcn-4",
+   "stack_median_ms": 11.900000000372529,
+   "stack_p95_ms": 15.799999998882413,
+   "stack_draw_calls": 13,
+   "without_layer_median_ms": 12.099999999627471,
+   "layer_cost": {
+    "ms": -0.2,
+    "cpuMs": 0.1,
+    "p95Ms": -0.3,
+    "drawCalls": 0,
+    "triangles": 0
+   },
+   "base_only_median_ms": 6.199999999254942
+  },
+  "webgl2": {
+   "gpu": "ANGLE (AMD, Vulkan 1.3.255 (AMD Unknown (RADV POLARIS10) (0x000067DF)), radv)",
+   "stack_median_ms": 14.200000001117587,
+   "stack_p95_ms": 19.5,
+   "stack_draw_calls": 13,
+   "without_layer_median_ms": 12.400000000372529,
+   "layer_cost": {
+    "ms": 1.8,
+    "cpuMs": 0.5,
+    "p95Ms": 1.1,
+    "drawCalls": 0,
+    "triangles": 0
+   },
+   "base_only_median_ms": 5.400000000372529
+  }
+ },
+ "ab_interleaved": [
+  {
+   "backend": "webgpu",
+   "state": "clear 19:30",
+   "rounds": 6,
+   "frames": 200,
+   "stack_median_ms": 12.3,
+   "cost_median_ms": 0.1,
+   "cost_each_round_ms": [
+    0.1,
+    0,
+    0.9,
+    0.2,
+    -0.2,
+    -0.2
+   ]
+  },
+  {
+   "backend": "webgpu",
+   "state": "storm 19:30",
+   "rounds": 6,
+   "frames": 200,
+   "stack_median_ms": 14.2,
+   "cost_median_ms": 1.7,
+   "cost_each_round_ms": [
+    1.6,
+    1.7,
+    1.7,
+    1.7,
+    0.7,
+    0.6
+   ]
+  },
+  {
+   "backend": "webgl2",
+   "state": "clear 19:30",
+   "rounds": 5,
+   "frames": 200,
+   "stack_median_ms": 13.2,
+   "cost_median_ms": 0.1,
+   "cost_each_round_ms": [
+    4.4,
+    -0.4,
+    0.5,
+    -0.4,
+    0.1
+   ]
+  },
+  {
+   "backend": "webgpu",
+   "state": "storm 19:30",
+   "rounds": 4,
+   "frames": 200,
+   "stack_median_ms": 0,
+   "cost_median_ms": 1.6,
+   "cost_each_round_ms": [
+    1.2,
+    1.6,
+    2.1,
+    0.8
+   ]
+  }
+ ],
+ "notes": [
+  "The official perf:3d state is clear 19:30, where the rain layer draws nothing (sky.rain = 0): its ablation there is ~0 on WebGPU. The storm cost comes from the A/B rows.",
+  "Storm rows: b3 (1.7 ms) ran 5 curtains and 6500 streaks; the last row (1.6 ms) runs this commit's 3 narrower curtains and 5000 streaks. The streak colors were brightened afterwards (same cost).",
+  "Over the 0.8 ms 'rain' row in storm on this GPU: the transparent streaks and curtains blend into the scaffold's 4x MSAA half-float scene target, so coverage is the cost.",
+  "Lightning check (storm 19:30, t = 5 s, the first flash of the default seed): brightest sky pixel outside the crown 110/255 vs the crown beacon 235/255; mean frame brightening 2.8/255. Flash schedule: seeded slots 30 s wide, only even slots fire, so flashes are >= 40 s apart; a flash is one or two pulses 0.45 s apart (<= 2 per second), each a 0.12 s rise and ~0.3 s decay."
+ ],
+ "drift": {
+  "capture": "npm run stills:3d -- --video (scaffold), storm 19:30, 360 frames at 30 fps, 960x540, both backends",
+  "flashes_in_12s": 1,
+  "flash_peak_s": 5.0,
+  "mean_luma_8bit_before_peak_after": [
+   29.8,
+   32.4,
+   30.6
+  ],
+  "contact_sheet": "stills/extra/drift12s-storm-1930-webgpu-contact.png"
+ }
+}

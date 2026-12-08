@@ -1,0 +1,79 @@
+{
+  "layer": "salesforce-tower--goozeman",
+  "slot": "salesforce-tower",
+  "task": "3D-06",
+  "machine": "Apple M4 (macOS 27.0.1, 16 GB RAM, AC Power)",
+  "gpu": "Apple M4 Integrated GPU (Metal)",
+  "browser": "Google Chrome 158.0.8127.89",
+  "viewport": {
+    "width": 1600,
+    "height": 1000,
+    "dpr": 2,
+    "quality": "high"
+  },
+  "frames_measured": 180,
+  "stack_with_layer": {
+    "backend": "webgpu",
+    "median_frame_ms": 16.7,
+    "p95_frame_ms": 17.6,
+    "mean_frame_ms": 16.674,
+    "js_step_ms": 0.79,
+    "draw_calls": 11
+  },
+  "stack_without_layer": {
+    "backend": "webgpu",
+    "median_frame_ms": 16.7,
+    "p95_frame_ms": 17.9,
+    "mean_frame_ms": 16.667,
+    "js_step_ms": 0.72,
+    "draw_calls": 7
+  },
+  "ablation_delta": {
+    "median_frame_ms": 0,
+    "p95_frame_ms": -0.3,
+    "js_step_ms": 0.07,
+    "draw_calls": 4
+  },
+  "webgl2_stack": {
+    "backend": "webgl2",
+    "median_frame_ms": 16.6,
+    "p95_frame_ms": 17.8,
+    "mean_frame_ms": 16.665,
+    "js_step_ms": 0.82,
+    "draw_calls": 11
+  },
+  "webgl2_without_layer": {
+    "backend": "webgl2",
+    "median_frame_ms": 16.7,
+    "p95_frame_ms": 17.8,
+    "mean_frame_ms": 16.663,
+    "js_step_ms": 0.85,
+    "draw_calls": 7
+  },
+  "layer_metrics": {
+    "setup_ms": 9.8,
+    "update_js_ms": 0.001,
+    "draw_calls": 5,
+    "triangles": 16576,
+    "texture_mb": 0,
+    "asset_mb": 0,
+    "emitters": 11944,
+    "emitter_groups": [
+      {
+        "name": "salesforce-crown-leds",
+        "count": 11520
+      },
+      {
+        "name": "salesforce-tower-beacons",
+        "count": 4
+      },
+      {
+        "name": "salesforce-tower-offices",
+        "count": 420
+      }
+    ],
+    "determinism_exact_png_match": true,
+    "determinism_mad_per_channel": 0,
+    "console_errors": 0
+  }
+}

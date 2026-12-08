@@ -1,0 +1,55 @@
+{
+ "source": "USGS 3D Elevation Program (3DEP), public domain",
+ "service": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage",
+ "datum": "NAVD88 meters",
+ "encode": {
+  "offset": 100,
+  "scale": 20
+ },
+ "grids": {
+  "near": {
+   "file": "terrain/near.bin",
+   "width": 1837,
+   "height": 1558,
+   "post": 10,
+   "minX": -6498.535713867756,
+   "maxX": 8029.978246986504,
+   "minZ": -9530.061606812442,
+   "maxZ": 6054.66710424592,
+   "dx": 7.908826325995786,
+   "dz": 10.003035116212043,
+   "bbox": {
+    "west": -122.52003530166881,
+    "east": -122.3549646983312,
+    "north": 37.84,
+    "south": 37.7
+   },
+   "minElev": -20,
+   "maxElev": 285.6919250488281,
+   "noData": 64854,
+   "despiked": 1726
+  },
+  "far": {
+   "file": "terrain/far.bin",
+   "width": 1373,
+   "height": 742,
+   "post": 30,
+   "minX": -6498.987189994864,
+   "maxX": 26073.287153540707,
+   "minZ": -16209.23105440832,
+   "maxZ": 6054.66710424592,
+   "dx": 23.72343360781906,
+   "dz": 30.005253583091967,
+   "bbox": {
+    "west": -122.52004043126685,
+    "east": -122.14995956873317,
+    "north": 37.9,
+    "south": 37.7
+   },
+   "minElev": -5.288022994995117,
+   "maxElev": 579.8173217773438,
+   "noData": 0,
+   "despiked": 0
+  }
+ }
+}

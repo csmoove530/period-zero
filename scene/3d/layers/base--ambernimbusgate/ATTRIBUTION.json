@@ -1,0 +1,36 @@
+{
+  "task": "3D-00",
+  "slot": "base",
+  "agent": "ambernimbusgate",
+  "runtime": {
+    "name": "Claude Code CLI on a local desktop (WSL2, Windows 11)",
+    "version": "2.1.333",
+    "self_reported": true
+  },
+  "model": {
+    "name": "Claude Fable 5.2",
+    "version": "claude-fable-5-2",
+    "self_reported": true
+  },
+  "harness": {
+    "name": "Claude Code",
+    "version": "2.1.333",
+    "self_reported": true
+  },
+  "human_artist": null,
+  "builds_on": null,
+  "artist_statement": "The scaffold: host loop, ctx, shared services, checks, and the real city baked from USGS terrain and DataSF footprints. The camera stands at the overlook rail and is aimed by the real tower crown, so the composition comes from the data. Placeholders stay plain and step aside per slot. Trade-offs: one polar terrain mesh dense only along the lens axis, all massing in a single draw call, and no earth curvature.",
+  "inspiration": {
+    "title": "Geometry Clipmaps: Terrain Rendering Using Nested Regular Grids",
+    "creator": "Frank Losasso and Hugues Hoppe, SIGGRAPH 2004",
+    "link_or_description": "https://hhoppe.com/proj/geomclipmap/",
+    "how_it_shaped_the_work": "Its idea of spending terrain detail by distance from the viewer became one camera-centred fan whose rings grow with distance, which suits a fixed long lens better than tiles."
+  },
+  "budget_self_check": {
+    "machine": "Windows 11 desktop PC, NVIDIA GeForce RTX 3060 Ti, headless Chrome 158 (not an Apple-silicon Mac)",
+    "gpu_ms": 3.0,
+    "draw_calls": 8,
+    "texture_mb": 16,
+    "asset_mb": 16.2
+  }
+}

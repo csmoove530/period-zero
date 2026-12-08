@@ -1,0 +1,39 @@
+{
+ "contract": "3d-1",
+ "origin": {
+  "lat": 37.75439,
+  "lon": -122.4462,
+  "elev": 256.29,
+  "name": "Christmas Tree Point overlook, Twin Peaks, at the east rail"
+ },
+ "frame": {
+  "units": "meters",
+  "x": "east",
+  "y": "up, meters above NAVD88",
+  "z": "south (north is -z)",
+  "projection": "local tangent plane, linear in latitude and longitude",
+  "metersPerDegLat": 111319.49079327357,
+  "metersPerDegLon": 88013.93868501094
+ },
+ "extent": {
+  "south": 37.7,
+  "north": 37.9,
+  "west": -122.52,
+  "east": -122.15,
+  "minX": -6495.428674953053,
+  "maxX": 26069.728638500146,
+  "minZ": -16209.23105440832,
+  "maxZ": 6054.66710424592
+ },
+ "depth": {
+  "near": 1,
+  "far": 60000,
+  "mode": "logarithmic"
+ },
+ "camera": {
+  "eyeHeight": 1.7
+ },
+ "terrain": "terrain/terrain.json",
+ "buildings": "buildings/buildings.json",
+ "anchors": "anchors.json"
+}

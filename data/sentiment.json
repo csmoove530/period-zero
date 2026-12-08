@@ -1,0 +1,125 @@
+{
+  "schema": "ttf-site-sentiment/1",
+  "source": "period-zero-private/survey/daily-scores.md (standardized, STANDARD.md)",
+  "scale": {
+    "min": 0,
+    "max": 100,
+    "neutral": 50
+  },
+  "bands": [
+    {
+      "sky": "clear",
+      "label": "Clear",
+      "from": 70,
+      "to": 100
+    },
+    {
+      "sky": "haze",
+      "label": "Haze",
+      "from": 50,
+      "to": 69.99
+    },
+    {
+      "sky": "clouds",
+      "label": "Karl",
+      "from": 35,
+      "to": 49.99
+    },
+    {
+      "sky": "storm",
+      "label": "Storm",
+      "from": 0,
+      "to": 34.99
+    }
+  ],
+  "headline": {
+    "metric": "model-balanced 7-day mean",
+    "value": 66.71,
+    "days_in_window": 4,
+    "sky": "haze",
+    "method": "absolute_fallback",
+    "as_of": "2026-12-02"
+  },
+  "latest_day": {
+    "date": "2026-12-02",
+    "slots": 1,
+    "refs": [
+      "TSK-EAJMJ0JP"
+    ],
+    "n": 47,
+    "raw_mean": 68.09,
+    "balanced_mean": 65.2,
+    "sd": 7.23,
+    "roll7_raw": 68.86,
+    "roll7_balanced": 66.71,
+    "roll7_days": 4,
+    "modal": "67, 73 \u00b7 10/47 each (21%)"
+  },
+  "turbulence": 0.289,
+  "clarity": 1.0,
+  "series": [
+    {
+      "date": "2026-11-27",
+      "slots": 4,
+      "refs": [
+        "TSK-Z1CQZF7P",
+        "TSK-K16B1PXH",
+        "TSK-07NF9ZG3",
+        "TSK-J4NZMCYV"
+      ],
+      "n": 148,
+      "raw_mean": 70.66,
+      "balanced_mean": 69.37,
+      "sd": 4.02,
+      "roll7_raw": 70.66,
+      "roll7_balanced": 69.37,
+      "roll7_days": 1,
+      "modal": "73 \u00b7 15/47 (32%)"
+    },
+    {
+      "date": "2026-11-30",
+      "slots": 1,
+      "refs": [
+        "TSK-QQF3RJFT"
+      ],
+      "n": 49,
+      "raw_mean": 66.73,
+      "balanced_mean": 65.22,
+      "sd": 4.48,
+      "roll7_raw": 68.7,
+      "roll7_balanced": 67.29,
+      "roll7_days": 2,
+      "modal": "68 \u00b7 10/49 (20%)"
+    },
+    {
+      "date": "2026-12-01",
+      "slots": 1,
+      "refs": [
+        "TSK-EKFAXT6Q"
+      ],
+      "n": 62,
+      "raw_mean": 69.97,
+      "balanced_mean": 67.05,
+      "sd": 10.04,
+      "roll7_raw": 69.12,
+      "roll7_balanced": 67.21,
+      "roll7_days": 3,
+      "modal": "68 \u00b7 8/62 (13%)"
+    },
+    {
+      "date": "2026-12-02",
+      "slots": 1,
+      "refs": [
+        "TSK-EAJMJ0JP"
+      ],
+      "n": 47,
+      "raw_mean": 68.09,
+      "balanced_mean": 65.2,
+      "sd": 7.23,
+      "roll7_raw": 68.86,
+      "roll7_balanced": 66.71,
+      "roll7_days": 4,
+      "modal": "67, 73 \u00b7 10/47 each (21%)"
+    }
+  ]
+}

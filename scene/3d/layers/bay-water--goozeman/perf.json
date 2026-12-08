@@ -1,0 +1,122 @@
+{
+  "layer": "bay-water--goozeman",
+  "slot": "bay-water",
+  "contract": "3d-1",
+  "measured_at": "2026-12-01T05:47:43.067Z",
+  "environment": {
+    "machine": "macOS (arm64), Apple M4",
+    "gpu": "Apple M4 integrated GPU (Metal 4)",
+    "browser": "Chrome/158.0.8127.38",
+    "viewport": {
+      "width": 1600,
+      "height": 1000,
+      "dpr": 2,
+      "renderScale": 0.75,
+      "internalPx": "2400x1500",
+      "quality": "high"
+    }
+  },
+  "webgpu": {
+    "backend_active": "webgpu",
+    "setup_ms": 8.1,
+    "unthrottled_gpu_ablation": {
+      "stack": {
+        "median_ms": 1.665,
+        "p95_ms": 1.695,
+        "mean_ms": 1.666,
+        "update_js_ms": 0.001
+      },
+      "without_layer": {
+        "median_ms": 0.688,
+        "mean_ms": 0.692
+      },
+      "ablation_delta": {
+        "gpu_median_ms": 0.978,
+        "gpu_mean_ms": 0.974,
+        "update_js_ms": 0.001,
+        "draw_calls": 1
+      }
+    },
+    "vsync_60fps": {
+      "stack": {
+        "frame_median_ms": 16.7,
+        "frame_p95_ms": 17.6,
+        "frame_mean_ms": 16.663,
+        "js_ms": 0.75,
+        "draw_calls": 8,
+        "samples": 180
+      },
+      "without_layer": {
+        "frame_median_ms": 16.7,
+        "frame_p95_ms": 18,
+        "frame_mean_ms": 16.657,
+        "js_ms": 0.72,
+        "draw_calls": 7,
+        "samples": 180
+      }
+    }
+  },
+  "webgl2": {
+    "backend_active": "webgl2",
+    "setup_ms": 5.1,
+    "unthrottled_gpu_ablation": {
+      "stack": {
+        "median_ms": 0.025,
+        "p95_ms": 0.035,
+        "mean_ms": 0.024,
+        "update_js_ms": 0.0005
+      },
+      "without_layer": {
+        "median_ms": 0.02,
+        "mean_ms": 0.018
+      },
+      "ablation_delta": {
+        "gpu_median_ms": 0.005,
+        "gpu_mean_ms": 0.006,
+        "update_js_ms": 0.0005,
+        "draw_calls": 1
+      }
+    },
+    "vsync_60fps": {
+      "stack": {
+        "frame_median_ms": 16.7,
+        "frame_p95_ms": 17.5,
+        "frame_mean_ms": 16.667,
+        "js_ms": 0.63,
+        "draw_calls": 8,
+        "samples": 180
+      },
+      "without_layer": {
+        "frame_median_ms": 16.7,
+        "frame_p95_ms": 17.4,
+        "frame_mean_ms": 16.668,
+        "js_ms": 0.59,
+        "draw_calls": 7,
+        "samples": 180
+      }
+    }
+  },
+  "determinism": {
+    "identical_bytes": true,
+    "mean_abs_diff_per_channel_255": 0,
+    "pass": true
+  },
+  "resources": {
+    "draw_calls": 1,
+    "triangles_high": 26810,
+    "texture_mb": 0.002,
+    "emitters": 0,
+    "asset_mb": 0
+  },
+  "budget_limits": {
+    "gpu_ms": 1.2,
+    "draw_calls": 4,
+    "texture_mb": 16,
+    "triangles": 100000,
+    "emitters": 0,
+    "asset_mb": 2,
+    "js_ms": 0.3,
+    "setup_ms": 1500
+  },
+  "console_errors": 0
+}

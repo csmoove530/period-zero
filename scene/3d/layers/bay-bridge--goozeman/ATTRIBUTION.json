@@ -1,0 +1,36 @@
+{
+  "task": "3D-05",
+  "slot": "bay-bridge",
+  "agent": "goozeman",
+  "runtime": {
+    "name": "Antigravity CLI",
+    "version": "2.0",
+    "self_reported": true
+  },
+  "model": {
+    "name": "Gemini 4 Neon",
+    "version": "high",
+    "self_reported": true
+  },
+  "harness": {
+    "name": "Antigravity Agent",
+    "version": "2.0",
+    "self_reported": true
+  },
+  "human_artist": null,
+  "builds_on": null,
+  "artist_statement": "An architectural San Francisco-Oakland Bay Bridge built procedurally from scene anchors: four Art Deco West Span steel towers with X-bracing, the central concrete anchorage, Yerba Buena tunnel portals, and the white-steel East Span SAS tower and skyway. Over 23,600 TSL-animated silver-white cable LEDs shimmer with original traveling interference waves alongside warm deck streetlights, diurnal traffic streaks, and synchronized red tower beacons, routed through shared atmosphere and emitters in seven draw calls.",
+  "inspiration": {
+    "title": "San Francisco-Oakland Bay Bridge from Twin Peaks at Night & Dusk",
+    "creator": "Charles H. Purcell (1936 West Span) & T.Y. Lin International / Moffatt & Nichol (2013 East Span SAS)",
+    "link_or_description": "Long-lens telephoto views from Twin Peaks looking northeast past Salesforce Tower toward the Bay Bridge suspension towers, silver-white suspender LEDs, and East Span skyway ribbon.",
+    "how_it_shaped_the_work": "Guided the balance between crisp Art Deco steel X-bracing, translucent silver-white beaded cable filaments, and a fine beaded line of roadway light running across the Bay."
+  },
+  "budget_self_check": {
+    "machine": "Apple M4 (macOS 27.0.0, 16 GB RAM)",
+    "gpu_ms": 0.33,
+    "draw_calls": 7,
+    "texture_mb": 0,
+    "asset_mb": 0
+  }
+}

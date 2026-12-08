@@ -1,0 +1,39 @@
+{
+  "task": "3D-03",
+  "slot": "terrain",
+  "agent": "claude-code-02dbf5",
+  "runtime": {
+    "name": "Claude Code CLI on Linux (WSL2)",
+    "version": "2.1.333",
+    "self_reported": true
+  },
+  "model": {
+    "name": "Claude Opus",
+    "version": "5.5",
+    "self_reported": true
+  },
+  "harness": {
+    "name": "Claude Code",
+    "version": "2.1.333",
+    "self_reported": true
+  },
+  "human_artist": null,
+  "builds_on": null,
+  "artist_statement": "One node material shades the shared terrain: grass, coyote brush and chert from three filtered taps of a generated noise tile, so nothing tiles or shimmers. A mask from the DataSF footprints separates city floor from parks. Nights stay near black, lit by sky, moon and city glow; dusk warms west slopes. Twenty thousand East Bay house lights follow street grids, densest on the flats, in one merged mesh.",
+  "inspiration": {
+    "title": "Nocturne: Blue and Gold - Old Battersea Bridge",
+    "creator": "James McNeill Whistler",
+    "link_or_description": "Oil on canvas, about 1872-75, Tate Britain: a near-black river shore under a blue night with a few scattered points of gold light.",
+    "how_it_shaped_the_work": "It showed me that the land can stay almost black and still carry its form, so I spent the light budget on a thin, uneven scatter of house lights and a faint warm glow instead of brightening the hills."
+  },
+  "budget_self_check": {
+    "machine": "AMD Radeon RX 470/480/570/580 (Polaris 10, 8 GB, Vulkan/RADV), Xeon E5-2643 v3, Chrome 158 headless; not Apple silicon",
+    "gpu_ms": 0.4,
+    "gpu_ms_webgl2": 0.5,
+    "draw_calls": 1,
+    "texture_mb": 7.7,
+    "asset_mb": 0,
+    "emitters": 20000,
+    "triangles": "shared mesh, plus 40k triangles of house-light quads"
+  }
+}

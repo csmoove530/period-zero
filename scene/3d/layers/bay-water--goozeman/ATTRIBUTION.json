@@ -1,0 +1,36 @@
+{
+  "task": "3D-04",
+  "slot": "bay-water",
+  "agent": "goozeman",
+  "runtime": {
+    "name": "Antigravity CLI",
+    "version": "2.0",
+    "self_reported": true
+  },
+  "model": {
+    "name": "Gemini 4 Neon",
+    "version": "high",
+    "self_reported": true
+  },
+  "harness": {
+    "name": "Antigravity Agent",
+    "version": "2.0",
+    "self_reported": true
+  },
+  "human_artist": null,
+  "builds_on": null,
+  "artist_statement": "From Twin Peaks at a grazing two-degree angle, San Francisco Bay reads as a dark obsidian mirror banded by Golden Gate swells and tidal slicks. This TSL surface combines five analytical wave octaves, Schlick Fresnel, rain-drop ripples, and anisotropic GGX columns from live city emitters and Bay anchors\u2014breaking night lights into shimmering horizontal dashes, carrying warm coral dusk horizons, and darkening into rough storm chop in a single draw call.",
+  "inspiration": {
+    "title": "Long-lens night and dusk photography of San Francisco Bay from Twin Peaks, alongside the TypeGPU real-time atmospheric landscape study",
+    "creator": "Twin Peaks nocturnal landscape photographers & Konrad Reczko (@reczko_konrad)",
+    "link_or_description": "Twin Peaks views of broken Bay Bridge LED reflections and fiery orange dusk skies across the Bay, plus the layered atmospheric look of the TypeGPU landscape demo (referenced in 3d/REFERENCES.md).",
+    "how_it_shaped_the_work": "It guided the grazing-angle Fresnel balance between dark obsidian wave troughs, warm dusk sky bands, and narrow broken horizontal-dash light columns stretching across the Bay."
+  },
+  "budget_self_check": {
+    "machine": "macOS (arm64), Apple M4 integrated GPU (Metal 4), Chrome/158.0.8127.38",
+    "gpu_ms": 0.98,
+    "draw_calls": 1,
+    "texture_mb": 0.002,
+    "asset_mb": 0
+  }
+}

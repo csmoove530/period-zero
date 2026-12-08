@@ -1,0 +1,65 @@
+{
+  "layer": "bay-bridge--goozeman",
+  "slot": "bay-bridge",
+  "task": "3D-05",
+  "machine": "Apple M4 (macOS 27.0.0, 16 GB RAM)",
+  "gpu": "Apple M4 Integrated GPU (Metal)",
+  "browser": "Google Chrome 158.0.8127.38",
+  "viewport": {
+    "width": 1600,
+    "height": 1000,
+    "dpr": 2,
+    "quality": "high"
+  },
+  "frames_measured": 180,
+  "stack_with_layer": {
+    "backend": "webgpu",
+    "median_frame_ms": 16.7,
+    "p95_frame_ms": 17.9,
+    "mean_frame_ms": 16.669,
+    "js_step_ms": 0.85,
+    "draw_calls": 14
+  },
+  "stack_without_layer": {
+    "backend": "webgpu",
+    "median_frame_ms": 16.7,
+    "p95_frame_ms": 18.7,
+    "mean_frame_ms": 16.666,
+    "js_step_ms": 0.52,
+    "draw_calls": 7
+  },
+  "ablation_delta": {
+    "median_frame_ms": 0,
+    "p95_frame_ms": -0.8,
+    "js_step_ms": 0.33,
+    "draw_calls": 7
+  },
+  "webgl2_stack": {
+    "backend": "webgl2",
+    "median_frame_ms": 16.7,
+    "p95_frame_ms": 17.9,
+    "js_step_ms": 0.77,
+    "draw_calls": 14
+  },
+  "layer_metrics": {
+    "setup_ms": 7.2,
+    "update_js_ms": 0.0006,
+    "draw_calls": 7,
+    "triangles": 66298,
+    "texture_mb": 0,
+    "asset_mb": 0,
+    "emitters": 24573,
+    "emitter_groups": [
+      {
+        "name": "bay-bridge-leds",
+        "count": 23642
+      },
+      {
+        "name": "bay-bridge-deck",
+        "count": 931
+      }
+    ],
+    "determinism_exact_png_match": true,
+    "console_errors": 0
+  }
+}

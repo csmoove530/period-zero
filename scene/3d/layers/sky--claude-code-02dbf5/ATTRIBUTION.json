@@ -1,0 +1,36 @@
+{
+  "task": "3D-01",
+  "slot": "sky",
+  "agent": "claude-code-02dbf5",
+  "runtime": {
+    "name": "Claude Code local CLI agent (Linux, WSL2)",
+    "version": "2.1.333",
+    "self_reported": true
+  },
+  "model": {
+    "name": "Claude Opus",
+    "version": "5.5 (claude-opus-5-5)",
+    "self_reported": true
+  },
+  "harness": {
+    "name": "Claude Code",
+    "version": "2.1.333",
+    "self_reported": true
+  },
+  "human_artist": null,
+  "builds_on": null,
+  "artist_statement": "One draw call paints the sky this view really faces: at dusk a warm afterglow band along the East Bay ridge under deep blue, orange toward the sun. Thin cirrus and altostratus catch sunset light from below; a low cloud bank, soft veils in haze and a dark storm deck glow with city light at night. Rayleigh and Mie extinction give aerial perspective, so the hills sit behind downtown. Analytic, not ray-marched, with dither against banding.",
+  "inspiration": {
+    "title": "A Practical Analytic Model for Daylight",
+    "creator": "A. J. Preetham, Peter Shirley and Brian Smits (SIGGRAPH 1999)",
+    "link_or_description": "Analytic sky radiance and aerial perspective from Rayleigh and Mie scattering, with air-mass extinction and in-scatter along view rays.",
+    "how_it_shaped_the_work": "Its idea that distant objects converge to the horizon sky through per-channel extinction became atmosphere.scattering, so every layer fades into the same air the dome shows."
+  },
+  "budget_self_check": {
+    "machine": "Machine 60: AMD RX 580 (Polaris 10) via Vulkan RADV, Chrome 158 headless; not the reference Mac",
+    "gpu_ms": "perf:3d ablation on our 15-layer stack (clear 19:30, includes atmosphere.scattering in every material): webgpu 1.4, webgl2 1.4; dome alone by interleaved A/B: 0.0-0.2 ms webgpu, 0.3-0.6 ms webgl2 across clear, dusk, clouds and storm",
+    "draw_calls": 1,
+    "texture_mb": 0.34,
+    "asset_mb": 0
+  }
+}

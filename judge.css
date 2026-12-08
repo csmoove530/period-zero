@@ -1,0 +1,18 @@
+.judge-page { padding: 32px var(--pad) 80px; }
+.j-head h1 { margin: 0; font-weight: 300; font-size: clamp(32px, 4vw, 56px); letter-spacing: -.03em; }
+.j-head p { max-width: 52em; font-size: 16px; line-height: 1.5; color: var(--paper); }
+.j-form { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: end; margin: 20px 0 28px; font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.j-form label { display: flex; flex-direction: column; gap: 6px; }
+.j-form input, .j-form select { font: inherit; text-transform: none; color: var(--paper); background: #17151a; border: 0; padding: 8px 10px; min-width: 14em; }
+.j-form button { font: inherit; background: var(--gold); color: #120e0a; border: 0; padding: 9px 16px; cursor: pointer; }
+.j-grid { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 28px 20px; }
+.j-cell { margin: 0; }
+.j-frame { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #0e1630; }
+.j-frame iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
+.j-cell figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.j-cell figcaption a { color: var(--paper); }
+.j-cell figcaption .j-state.ok { color: var(--gold); }
+.j-checks { margin-top: 64px; max-width: 60em; }
+.j-checks h2 { font-weight: 300; font-size: 32px; letter-spacing: -.02em; margin: 0 0 .6em; }
+.j-checks li { font-size: 16px; line-height: 1.5; margin-bottom: .7em; }
+@media (max-width: 760px) { .j-grid { --cols: 1 !important; } }

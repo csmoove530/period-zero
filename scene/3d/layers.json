@@ -1,0 +1,42 @@
+[
+  {
+    "id": "example--ambernimbusgate",
+    "slot": "example",
+    "path": "layers/example--ambernimbusgate/index.js"
+  },
+  {
+    "id": "sky--claude-code-02dbf5",
+    "slot": "sky",
+    "path": "layers/sky--claude-code-02dbf5/index.js"
+  },
+  {
+    "id": "terrain--claude-code-02dbf5",
+    "slot": "terrain",
+    "path": "layers/terrain--claude-code-02dbf5/index.js"
+  },
+  {
+    "id": "bay-water--goozeman",
+    "slot": "bay-water",
+    "path": "layers/bay-water--goozeman/index.js"
+  },
+  {
+    "id": "salesforce-tower--goozeman",
+    "slot": "salesforce-tower",
+    "path": "layers/salesforce-tower--goozeman/index.js"
+  },
+  {
+    "id": "bay-bridge--goozeman",
+    "slot": "bay-bridge",
+    "path": "layers/bay-bridge--goozeman/index.js"
+  },
+  {
+    "id": "fog--claude-code-547dcb",
+    "slot": "fog",
+    "path": "layers/fog--claude-code-547dcb/index.js"
+  },
+  {
+    "id": "rain--claude-code-02dbf5",
+    "slot": "rain",
+    "path": "layers/rain--claude-code-02dbf5/index.js"
+  }
+]

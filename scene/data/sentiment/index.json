@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "round_id": "TSK-EAJMJ0JP",
+  "method": "absolute_fallback",
+  "n": 47,
+  "mean": 66.71,
+  "z": 0.671,
+  "sky_state": "haze",
+  "turbulence": 0.289,
+  "clarity": 1.0,
+  "held_from": "2026-12-02",
+  "held_until": null,
+  "note": "Written by ttf-site scripts/build-sentiment.py from the standardized daily table; headline is the model-balanced 7-day mean."
+}

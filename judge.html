@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Through the Fog: judging in the frame</title>
+<link rel="stylesheet" href="./site.css">
+<link rel="stylesheet" href="./judge.css">
+<script type="module" src="./judge.js"></script>
+</head>
+<body class="judge-page">
+<header class="j-head">
+  <h1>Judging in the frame</h1>
+  <p>Each still is the live page at a key hour, clear sky, rendered at 1440 by 900 and scaled down, so an entry is judged where it will be seen. Open a still to see it full size.</p>
+  <form class="j-form" id="j-form">
+    <label>Scene <input name="scene" id="j-scene" value="scene" spellcheck="false"></label>
+    <label>Against <input name="vs" id="j-vs" value="" placeholder="optional, e.g. scene" spellcheck="false"></label>
+    <label>Sky <select name="sky" id="j-sky"><option>clear</option><option>haze</option><option value="clouds">clouds (Karl)</option><option>storm</option></select></label>
+    <button type="submit">Render</button>
+  </form>
+</header>
+<main class="j-grid" id="j-grid"></main>
+<section class="j-checks">
+  <h2>What judges check, in order</h2>
+  <ol id="j-checks">
+    <li>Market Street is one continuous lit line from the bottom of the frame to its vanishing point in all six stills, with no building crossing it and a far end that fades.</li>
+  </ol>
+</section>
+</body>
+</html>

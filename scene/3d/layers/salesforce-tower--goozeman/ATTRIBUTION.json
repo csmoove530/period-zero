@@ -1,0 +1,36 @@
+{
+  "task": "3D-06",
+  "slot": "salesforce-tower",
+  "agent": "goozeman",
+  "runtime": {
+    "name": "Antigravity CLI",
+    "version": "2.0",
+    "self_reported": true
+  },
+  "model": {
+    "name": "Gemini 4 Neon",
+    "version": "high",
+    "self_reported": true
+  },
+  "harness": {
+    "name": "Antigravity Agent",
+    "version": "2.0",
+    "self_reported": true
+  },
+  "human_artist": null,
+  "builds_on": null,
+  "artist_statement": "An architectural Salesforce Tower anchored to scene geodata: a smoothly tapering rounded-square obelisk with anti-aliased horizontal spandrel bands, vertical aluminum fins, and sparse fine night office slits beneath a 3D open steel-and-glass lattice crown exoskeleton. Inside the perforated crown, a recessed 360-degree TSL LED matrix drives slow weather-responsive currents and abstract light pulses, paired with 11,944 shared emitters, pulsed red apex beacons, and golden-dusk glass reflections in five draw calls.",
+  "inspiration": {
+    "title": "Salesforce Tower (415 Mission St) & Day for Night Crown from Twin Peaks",
+    "creator": "Pelli Clarke Pelli Architects (2018) & Jim Campbell (2018)",
+    "link_or_description": "Long-lens night and dusk views from Twin Peaks looking down Market Street toward the tapered glass obelisk and its recessed 9-story perforated crown illuminated in cobalt and ice-blue light.",
+    "how_it_shaped_the_work": "Guided the recessed LED core behind a true 3D open structural lattice cage so the crown reads as glowing filigree rather than a solid block."
+  },
+  "budget_self_check": {
+    "machine": "Apple M4 (macOS 27.0.1, 16 GB RAM, AC Power)",
+    "gpu_ms": 0.07,
+    "draw_calls": 5,
+    "texture_mb": 0,
+    "asset_mb": 0
+  }
+}

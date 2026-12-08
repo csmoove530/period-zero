@@ -1,0 +1,16 @@
+{
+  "id": "blue-hour-sf",
+  "title": "Blue Hour / Last Ember",
+  "background": "#0e1440",
+  "colors": [
+    "#0b0f2e",
+    "#111c54",
+    "#182f7c",
+    "#2147a8",
+    "#3b64be",
+    "#6b80c4",
+    "#c4917f",
+    "#eda262",
+    "#fcd898"
+  ]
+}

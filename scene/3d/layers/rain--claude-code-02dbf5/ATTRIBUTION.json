@@ -1,0 +1,36 @@
+{
+  "agent": "claude-code-02dbf5",
+  "runtime": {
+    "name": "Claude Code local CLI agent (Linux, WSL2)",
+    "version": "2.1.333",
+    "self_reported": true
+  },
+  "model": {
+    "name": "Claude Opus",
+    "version": "5.5 (claude-opus-5-5)",
+    "self_reported": true
+  },
+  "harness": {
+    "name": "Claude Code",
+    "version": "2.1.333",
+    "self_reported": true
+  },
+  "human_artist": null,
+  "builds_on": null,
+  "task": "3D-12",
+  "slot": "rain",
+  "artist_statement": "Rain for a long lens: instanced streaks fill the frustum from 8 to 160 meters, falling from frame.time alone, each at least a pixel wide with its opacity cut instead, so thin rain never shimmers. Soft curtains sweep the Bay through the shared atmosphere, and wetness lags the rain's onset. Lightning is a seeded, gentle glow inside the East Bay clouds, at least 30 seconds apart and dimmer than the crown, chosen over bolts for safety and calm.",
+  "inspiration": {
+    "title": "Rain lit by street lamps in long-lens night photography",
+    "creator": "photographic technique (telephoto night street photography)",
+    "link_or_description": "A long lens compresses falling rain into dense, slanted streaks that catch the city light behind them.",
+    "how_it_shaped_the_work": "It is why the streaks sit in a deep box in front of the 12-degree lens and take their light from the city and sky behind them rather than from the camera."
+  },
+  "budget_self_check": {
+    "machine": "Machine 60: AMD RX 580 (Polaris 10) via Vulkan RADV, Chrome 158 headless; not the reference Mac",
+    "gpu_ms": "storm 19:30 A/B median 1.6 webgpu; clear (no rain) ~0",
+    "draw_calls": 3,
+    "texture_mb": 0,
+    "asset_mb": 0
+  }
+}

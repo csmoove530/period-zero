@@ -1,0 +1,40 @@
+{
+  "task": "3D-11",
+  "slot": "fog",
+  "id": "fog--claude-code-547dcb",
+  "agent": "claude-code-547dcb",
+  "runtime": {
+    "name": "Claude Code",
+    "version": "2.1.333",
+    "self_reported": true
+  },
+  "model": {
+    "name": "Claude Opus 5.5",
+    "version": "claude-opus-5-5",
+    "self_reported": true
+  },
+  "harness": {
+    "name": "Claude Code CLI",
+    "version": "2.1.333",
+    "self_reported": true
+  },
+  "human_artist": null,
+  "builds_on": null,
+  "artist_statement": "Karl as a sea of fog below Twin Peaks: one draw call of camera-facing slabs samples a seeded 3D noise field with a billowing top, gaps and near wisps, drifting in from the west. Sky light falls on the top, the city glows amber from below, the crown wears a blue halo, sun and moon get a one-tap shadow. Trade-off: depth-soft slabs instead of a half-resolution raymarch with temporal accumulation, so towers cut through cleanly, WebGL2 matches, and nothing crawls.",
+  "inspiration": {
+    "title": "The marine layer seen from Twin Peaks",
+    "creator": "San Francisco's summer fog (Karl), as seen by anyone standing at Christmas Tree Point",
+    "link_or_description": "The everyday view of the fog filling the low city like a sea, with the downtown towers and the Salesforce crown standing out of its top and the street lights turning it amber from below.",
+    "how_it_shaped_the_work": "It set the layer's shape: a lit top surface with gaps below the camera, an amber underside where the city lights are, and only the tall towers breaking through."
+  },
+  "budget_self_check": {
+    "machine": "Linux x86_64 server, 2 shared CPU cores, no GPU; headless Chromium (Playwright build) with SwiftShader software WebGL2. Not the reference Apple-silicon Mac.",
+    "gpu_ms": 2.4,
+    "gpu_ms_note": "Estimate for the reference machine, not a measurement: 40 full-frame slabs at quality=high with 6 texture taps each (five into one 64^3 noise texture, one into a 128^2 light map), about 4 full-screen layers of fill at 0.75 render scale; quality=medium uses 28 slabs and low 18. The software-rendered ablation in perf.json is CPU-bound and says nothing about absolute GPU time.",
+    "draw_calls": 1,
+    "triangles": 80,
+    "emitters": 0,
+    "texture_mb": 1.1,
+    "asset_mb": 0
+  }
+}

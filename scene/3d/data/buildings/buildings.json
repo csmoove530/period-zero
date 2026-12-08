@@ -1,0 +1,129 @@
+{
+ "source": "DataSF Building Footprints (ynuv-fyni), ODC PDDL; 2010 LiDAR heights",
+ "api": "https://data.sf.gov/resource/ynuv-fyni.json",
+ "sourceRows": 177023,
+ "count": 167671,
+ "vertexCount": 1581113,
+ "cell": 400,
+ "simplifyMeters": 0.5,
+ "minAreaM2": 12,
+ "minHeightM": 2.5,
+ "units": {
+  "centroids": "m",
+  "heights": "dm",
+  "base": "dm NAVD88",
+  "rings": "dm from centroid, counter-clockwise in (x, z)"
+ },
+ "addedAfter2010": [
+  {
+   "name": "181 Fremont",
+   "year": 2018,
+   "height": 213
+  },
+  {
+   "name": "Park Tower at Transbay (250 Howard)",
+   "year": 2018,
+   "height": 184
+  },
+  {
+   "name": "The Avery (488 Folsom)",
+   "year": 2019,
+   "height": 188
+  },
+  {
+   "name": "One Rincon Hill, north tower",
+   "year": 2014,
+   "height": 165
+  },
+  {
+   "name": "706 Mission (Four Seasons Private Residences)",
+   "year": 2020,
+   "height": 155
+  },
+  {
+   "name": "340 Fremont",
+   "year": 2016,
+   "height": 134
+  },
+  {
+   "name": "500 Folsom",
+   "year": 2019,
+   "height": 131
+  },
+  {
+   "name": "350 Mission (Salesforce East)",
+   "year": 2015,
+   "height": 130
+  },
+  {
+   "name": "Lumina, tower one (201 Folsom)",
+   "year": 2015,
+   "height": 122
+  },
+  {
+   "name": "Lumina, tower two (201 Folsom)",
+   "year": 2015,
+   "height": 107
+  },
+  {
+   "name": "399 Fremont",
+   "year": 2016,
+   "height": 122
+  },
+  {
+   "name": "Solaire (299 Fremont)",
+   "year": 2017,
+   "height": 122
+  },
+  {
+   "name": "Mira (280 Spear)",
+   "year": 2020,
+   "height": 122
+  },
+  {
+   "name": "Jasper (45 Lansing)",
+   "year": 2015,
+   "height": 122
+  },
+  {
+   "name": "Fifteen Fifty (1550 Mission)",
+   "year": 2020,
+   "height": 122
+  },
+  {
+   "name": "33 Tehama",
+   "year": 2018,
+   "height": 116
+  },
+  {
+   "name": "535 Mission",
+   "year": 2014,
+   "height": 115
+  },
+  {
+   "name": "NEMA (8 Tenth Street)",
+   "year": 2013,
+   "height": 115
+  },
+  {
+   "name": "222 Second Street",
+   "year": 2015,
+   "height": 113
+  }
+ ],
+ "dropped": {
+  "small": 2926,
+  "low": 6544,
+  "replaced": 9,
+  "hero": 0
+ },
+ "tallestM": 218.4,
+ "files": {
+  "centroids": "buildings/centroids.f32",
+  "heights": "buildings/heights.u16",
+  "base": "buildings/base.i16",
+  "counts": "buildings/counts.u8",
+  "rings": "buildings/rings.i16",
+  "ids": "buildings/ids.u32"
+ }
+}
